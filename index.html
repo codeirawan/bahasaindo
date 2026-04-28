@@ -1,0 +1,1788 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BahasaKita 📚 — 300 Soal</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fffdf7;--ink:#1c1a14;--muted:#7a7060;--card:#ffffff;--border:#e8e0cc;
+  --gold:#c8952a;--gold-lt:#fff3d4;--red-dk:#c0392b;--red-lt:#fdecea;
+  --green-dk:#1e7e4a;--green-lt:#e8f8ee;--blue:#2563a8;--blue-lt:#e8f0fc;
+  --purple:#7c3aed;--purple-lt:#f0ebff;--ink2:#3d3728;
+  --shadow:0 4px 32px rgba(28,26,20,.09);--shadow-sm:0 2px 10px rgba(28,26,20,.07);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',sans-serif;min-height:100vh;}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c8952a' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");pointer-events:none;z-index:0;}
+.wrap{max-width:720px;margin:0 auto;padding:28px 16px;position:relative;z-index:1;}
+header{text-align:center;margin-bottom:30px;}
+.logo{font-family:'Playfair Display',serif;font-size:2.6rem;font-weight:900;color:var(--ink);letter-spacing:-.5px;}
+.logo em{color:var(--gold);font-style:normal;}
+.logo-sub{display:inline-block;margin-top:6px;background:var(--gold);color:#fff;font-size:.75rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:3px 14px;border-radius:4px;}
+.soal-count{display:inline-block;margin-top:8px;margin-left:8px;background:var(--green-lt);color:var(--green-dk);font-size:.72rem;font-weight:800;padding:3px 12px;border-radius:4px;border:1.5px solid #a8d8bc;}
+.cats{display:flex;gap:6px;justify-content:center;margin-bottom:22px;flex-wrap:wrap;}
+.cat{padding:7px 15px;border-radius:6px;border:2px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;font-size:.78rem;font-weight:700;transition:all .15s;box-shadow:var(--shadow-sm);}
+.cat:hover,.cat.active{background:var(--gold);border-color:var(--gold);color:#fff;transform:translateY(-1px);}
+.scorebar{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:2px solid var(--border);border-radius:12px;padding:12px 22px;margin-bottom:18px;box-shadow:var(--shadow-sm);border-left:5px solid var(--gold);}
+.sc-item{text-align:center;}
+.sc-val{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;}
+.sc-lbl{font-size:.62rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-weight:700;margin-top:1px;}
+.sc-val.g{color:var(--green-dk);}.sc-val.r{color:var(--red-dk);}.sc-val.o{color:var(--gold);}.sc-val.b{color:var(--blue);}
+.prog-wrap{height:6px;background:var(--border);border-radius:99px;margin-bottom:20px;overflow:hidden;}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--gold),#e8a030);border-radius:99px;transition:width .4s ease;}
+.q-card{background:var(--card);border:2px solid var(--border);border-radius:16px;padding:28px 26px;margin-bottom:14px;box-shadow:var(--shadow);animation:slideUp .3s ease;position:relative;overflow:hidden;}
+.q-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--gold),#e8a030);}
+@keyframes slideUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.q-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;}
+.q-cat-pill{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;padding:4px 12px;border-radius:4px;}
+.q-no{font-family:'Playfair Display',serif;font-size:.85rem;color:var(--muted);font-weight:700;}
+.q-text{font-size:1.12rem;font-weight:700;color:var(--ink);line-height:1.65;margin-bottom:14px;}
+.q-kutipan{background:#f9f6ee;border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:12px 16px;margin-bottom:14px;font-size:.92rem;font-style:italic;color:var(--ink2);line-height:1.65;}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+.opt{background:var(--card);border:2px solid var(--border);border-radius:10px;padding:13px 14px;font-family:'Plus Jakarta Sans',sans-serif;font-size:.9rem;font-weight:700;color:var(--ink);cursor:pointer;transition:all .14s;text-align:left;display:flex;align-items:flex-start;gap:8px;line-height:1.4;}
+.opt-letter{width:22px;height:22px;border-radius:5px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:800;margin-top:1px;}
+.opt.oa .opt-letter{background:#fdecea;color:var(--red-dk);}
+.opt.ob .opt-letter{background:var(--blue-lt);color:var(--blue);}
+.opt.oc .opt-letter{background:var(--green-lt);color:var(--green-dk);}
+.opt.od .opt-letter{background:var(--purple-lt);color:var(--purple);}
+.opt:hover:not(.locked){transform:translateY(-2px);box-shadow:0 4px 14px rgba(0,0,0,.09);}
+.opt.oa:hover:not(.locked){border-color:var(--red-dk);background:var(--red-lt);}
+.opt.ob:hover:not(.locked){border-color:var(--blue);background:var(--blue-lt);}
+.opt.oc:hover:not(.locked){border-color:var(--green-dk);background:var(--green-lt);}
+.opt.od:hover:not(.locked){border-color:var(--purple);background:var(--purple-lt);}
+.opt.correct{border-color:var(--green-dk)!important;background:var(--green-lt)!important;color:var(--green-dk)!important;}
+.opt.correct .opt-letter{background:var(--green-dk);color:#fff;}
+.opt.wrong{border-color:var(--red-dk)!important;background:var(--red-lt)!important;color:var(--red-dk)!important;}
+.opt.wrong .opt-letter{background:var(--red-dk);color:#fff;}
+.opt.locked{cursor:not-allowed;}
+.feedback{font-size:.95rem;font-weight:700;padding:11px 14px;border-radius:10px;margin-bottom:12px;opacity:0;transition:opacity .2s;text-align:center;}
+.feedback.show{opacity:1;}
+.feedback.ok{background:var(--green-lt);color:var(--green-dk);border:1.5px solid #a8d8bc;}
+.feedback.err{background:var(--red-lt);color:var(--red-dk);border:1.5px solid #f0b0a8;}
+.explain-box{background:#fffbee;border:2px dashed #e0c060;border-radius:10px;padding:12px 14px;margin-top:10px;font-size:.85rem;font-weight:600;color:var(--ink2);line-height:1.65;display:none;}
+.explain-box.show{display:block;}
+.nav-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:4px;}
+.btn{padding:9px 18px;border-radius:8px;border:2px solid var(--border);background:var(--card);color:var(--ink);cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;font-size:.85rem;font-weight:700;transition:all .14s;box-shadow:var(--shadow-sm);}
+.btn:hover{border-color:var(--gold);color:var(--gold);}
+.btn.primary{background:var(--gold);border-color:var(--gold);color:#fff;}
+.btn.primary:hover{background:#b07818;}
+.results{background:var(--card);border:2px solid var(--border);border-radius:16px;padding:40px 28px;text-align:center;box-shadow:var(--shadow);animation:slideUp .4s ease;position:relative;overflow:hidden;}
+.results::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--gold),#e8a030);}
+.result-icon{font-size:3.5rem;margin-bottom:10px;}
+.result-score{font-family:'Playfair Display',serif;font-size:4.5rem;font-weight:900;color:var(--gold);margin:4px 0;}
+.result-grade{font-size:1.25rem;font-weight:800;}
+.result-desc{color:var(--muted);font-size:.9rem;font-weight:600;margin:6px 0 22px;}
+.breakdown{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:24px;}
+.bd{background:var(--bg);border:2px solid var(--border);border-radius:10px;padding:10px 18px;text-align:center;}
+.bd-v{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;}
+.stars{font-size:2rem;margin:10px 0 18px;}
+.toast-el{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-weight:800;padding:10px 22px;border-radius:8px;font-size:.88rem;pointer-events:none;font-family:'Plus Jakarta Sans',sans-serif;white-space:nowrap;box-shadow:0 4px 20px rgba(0,0,0,.25);z-index:99;}
+@media(max-width:480px){.logo{font-size:2rem;}.q-text{font-size:1rem;}.opt{font-size:.82rem;padding:10px 10px;}.options{gap:7px;}}
+</style>
+</head>
+<body>
+<div class="wrap" id="main-wrap">
+  <header>
+    <div class="logo">Bahasa<em>Kita</em> 📚</div>
+    <div class="logo-sub">Kuis Bahasa Indonesia · EYD &amp; Kosakata</div>
+    <div><span class="soal-count">300 Soal Pilihan Ganda</span></div>
+  </header>
+  <div class="cats">
+    <button class="cat active" onclick="setKat('semua',this)">📖 Semua</button>
+    <button class="cat" onclick="setKat('eyd',this)">✍️ EYD &amp; Ejaan</button>
+    <button class="cat" onclick="setKat('kosakata',this)">🔤 Kosakata</button>
+    <button class="cat" onclick="setKat('sinonim',this)">🔁 Sinonim &amp; Antonim</button>
+    <button class="cat" onclick="setKat('kalimat',this)">📝 Kalimat &amp; Paragraf</button>
+    <button class="cat" onclick="setKat('sastra',this)">🎭 Sastra &amp; Puisi</button>
+    <button class="cat" onclick="setKat('peribahasa',this)">🌿 Peribahasa</button>
+  </div>
+  <div class="scorebar">
+    <div class="sc-item"><div class="sc-val g" id="sc-benar">0</div><div class="sc-lbl">Benar</div></div>
+    <div class="sc-item"><div class="sc-val r" id="sc-salah">0</div><div class="sc-lbl">Salah</div></div>
+    <div class="sc-item"><div class="sc-val o" id="sc-streak">0🔥</div><div class="sc-lbl">Streak</div></div>
+    <div class="sc-item"><div class="sc-val b" id="sc-no">1/10</div><div class="sc-lbl">Soal</div></div>
+  </div>
+  <div class="prog-wrap"><div class="prog-fill" id="progBar" style="width:10%"></div></div>
+  <div id="quiz-area"></div>
+</div>
+<script>
+var SOAL = [
+
+// ══════════════════════════════════════
+// EYD & EJAAN (60 soal)
+// ══════════════════════════════════════
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Penulisan kata baku yang benar adalah...',
+ choices:['Nasihat','Nasehat','Nasikhat','Naseehat'],ans:'Nasihat',
+ explain:'Penulisan baku: nasihat (bukan nasehat). PUEBI menetapkan ejaan baku.'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Penulisan kata depan "di" yang benar adalah...',
+ choices:['Buku ada di meja','Buku ada dimeja','di Meja ada buku','Buku Di meja'],ans:'Buku ada di meja',
+ explain:'"di" (kata depan/tempat) ditulis terpisah. Awalan "di-" (pasif) ditulis serangkai: dibaca, ditulis.'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Kata baku dari "aktifitas" adalah...',
+ choices:['Aktivitas','Aktifitas','Activitas','Acktivitas'],ans:'Aktivitas',
+ explain:'Kata baku: aktivitas (v, bukan f). Serapan dari bahasa Latin "activitas".'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Penulisan huruf kapital yang benar terdapat pada...',
+ choices:['Kami pergi ke Danau Toba.','kami pergi ke danau toba.','Kami Pergi Ke Danau Toba.','kami pergi ke Danau toba.'],ans:'Kami pergi ke Danau Toba.',
+ explain:'Nama geografi (Danau Toba) kapital. Kata biasa seperti "pergi" tidak kapital.'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Kalimat dengan tanda koma yang benar adalah...',
+ choices:['Ibu membeli sayur, ikan, dan buah.','Ibu membeli sayur ikan, dan buah.','Ibu, membeli sayur ikan dan buah.','Ibu membeli sayur ikan dan, buah.'],ans:'Ibu membeli sayur, ikan, dan buah.',
+ explain:'Koma dipakai untuk memisahkan unsur dalam pemerincian (rincian). Sebelum "dan" pada rincian terakhir tetap memakai koma.'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Kata baku yang benar untuk "analisa" adalah...',
+ choices:['Analisis','Analisa','Analisys','Analysys'],ans:'Analisis',
+ explain:'Kata baku: analisis. Serapan dari bahasa Inggris "analysis" → analisis.'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Penulisan gabungan kata yang benar adalah...',
+ choices:['Kacamata','Kaca mata','Kaca-mata','kaca mata'],ans:'Kacamata',
+ explain:'Gabungan kata yang sudah menyatu ditulis serangkai: kacamata, bumiputra, saputangan.'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Kata "jadual" dalam KBBI bakunya adalah...',
+ choices:['Jadwal','Jadual','Jadwol','Jadul'],ans:'Jadwal',
+ explain:'Kata baku: jadwal (bukan jadual). KBBI menetapkan "jadwal" sebagai bentuk baku.'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Penulisan kata ulang yang benar adalah...',
+ choices:['Sayur-mayur','Sayur mayur','Sayurmayur','sayur-Mayur'],ans:'Sayur-mayur',
+ explain:'Kata ulang berubah bunyi (dwipurwa/dwireka) ditulis dengan tanda hubung: sayur-mayur, lauk-pauk.'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Tanda titik dua (:) digunakan pada...',
+ choices:['Akhir pernyataan yang diikuti perincian','Akhir semua kalimat','Memisahkan dua kalimat','Pengganti tanda koma'],ans:'Akhir pernyataan yang diikuti perincian',
+ explain:'Tanda titik dua (:) dipakai pada akhir pernyataan lengkap yang diikuti perincian atau daftar.'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Kata baku dari "nopember" adalah...',
+ choices:['November','Nopember','Novembar','Novenber'],ans:'November',
+ explain:'Kata baku: November (bukan Nopember). Nama bulan disesuaikan dengan ejaan asli bahasa sumber.'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Penulisan singkatan gelar yang benar adalah...',
+ choices:['Dr. Ahmad','DR Ahmad','dr Ahmad.','Dr Ahmad'],ans:'Dr. Ahmad',
+ explain:'Singkatan gelar diikuti tanda titik dan dipisahkan dari nama: Dr. Ahmad, Prof. Budi.'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Kata baku dari "Pebruari" adalah...',
+ choices:['Februari','Pebruari','Febuari','Pebruari'],ans:'Februari',
+ explain:'Kata baku: Februari (bukan Pebruari). Serapan dari bahasa Latin "Februarius".'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Penggunaan tanda hubung yang benar adalah...',
+ choices:['Anak-anak bermain','Anak anak bermain','Anak – anak bermain','Anakanak bermain'],ans:'Anak-anak bermain',
+ explain:'Kata ulang ditulis dengan tanda hubung tanpa spasi: anak-anak, buku-buku, berlari-lari.'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Kata baku dari "propinsi" adalah...',
+ choices:['Provinsi','Propinsi','Province','Propinsi'],ans:'Provinsi',
+ explain:'Kata baku: provinsi (bukan propinsi). Serapan dari bahasa Belanda "provincie".'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Penulisan angka yang benar dalam kalimat adalah...',
+ choices:['Saya memiliki dua buku.','Saya memiliki 2 buku.','Saya memiliki Dua buku.','saya memiliki dua buku'],ans:'Saya memiliki dua buku.',
+ explain:'Angka kecil (satu sampai sembilan) ditulis dalam huruf dalam kalimat biasa.'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Kata baku dari "ijazah" adalah...',
+ choices:['Ijazah','Ijasah','Ijajah','Izajah'],ans:'Ijazah',
+ explain:'"Ijazah" adalah bentuk baku. Serapan dari bahasa Arab "ijāzah".'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Penulisan kata "ke" yang benar sebagai kata depan adalah...',
+ choices:['Dia pergi ke sekolah.','Dia pergi kesekolah.','Dia pergi Ke sekolah.','Dia pergi Kesekolah.'],ans:'Dia pergi ke sekolah.',
+ explain:'"ke" (kata depan arah/tujuan) ditulis terpisah: ke sekolah, ke pasar. Awalan "ke-" ditulis serangkai: ketiga, kesatu.'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Kata baku dari "kwitansi" adalah...',
+ choices:['Kuitansi','Kwitansi','Kwintansi','Kuintansi'],ans:'Kuitansi',
+ explain:'Kata baku: kuitansi (bukan kwitansi). Serapan dari bahasa Belanda "kwitantie".'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Tanda titik koma (;) digunakan untuk...',
+ choices:['Memisahkan kalimat setara yang panjang','Mengakhiri semua kalimat','Menandai kutipan langsung','Menggantikan tanda seru'],ans:'Memisahkan kalimat setara yang panjang',
+ explain:'Tanda titik koma (;) memisahkan bagian-bagian kalimat majemuk yang sudah mengandung koma.'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Kata baku dari "tehnik" adalah...',
+ choices:['Teknik','Tehnik','Technik','Tekhniq'],ans:'Teknik',
+ explain:'Kata baku: teknik (bukan tehnik). Serapan dari bahasa Belanda "techniek".'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Penulisan nama hari yang benar adalah...',
+ choices:['Hari Senin yang cerah','Hari senin yang cerah','hari Senin Yang cerah','hari senin yang Cerah'],ans:'Hari Senin yang cerah',
+ explain:'Nama hari ditulis dengan huruf kapital: Senin, Selasa, Rabu, dan seterusnya.'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Kata baku dari "azas" adalah...',
+ choices:['Asas','Azas','Asaz','Azzas'],ans:'Asas',
+ explain:'Kata baku: asas (bukan azas). Serapan dari bahasa Arab "asās".'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Penulisan kata "pun" yang benar adalah...',
+ choices:['Apa pun yang terjadi','Apapun yang terjadi','Apa-pun yang terjadi','apa pun Yang terjadi'],ans:'Apa pun yang terjadi',
+ explain:'"pun" yang bermakna "juga/apapun" ditulis terpisah. Pengecualian: adapun, andaipun, ataupun, bagaimanapun, biarpun, kalaupun, kendatipun, maupun, meskipun, sekalipun, sungguhpun, walaupun — ditulis serangkai.'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Kata baku dari "sistim" adalah...',
+ choices:['Sistem','Sistim','Sitem','Sistém'],ans:'Sistem',
+ explain:'Kata baku: sistem (bukan sistim). Serapan dari bahasa Yunani "systema".'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Penggunaan huruf miring yang benar adalah untuk...',
+ choices:['Judul buku dan kata asing','Nama orang saja','Semua kata penting','Kata-kata tidak baku'],ans:'Judul buku dan kata asing',
+ explain:'Huruf miring digunakan untuk judul buku/majalah, kata asing yang belum terserap, dan penegasan kata tertentu.'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Kata baku dari "apotik" adalah...',
+ choices:['Apotek','Apotik','Apothek','Apoteke'],ans:'Apotek',
+ explain:'Kata baku: apotek (bukan apotik). Serapan dari bahasa Belanda "apotheek".'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Tanda petik ("...") digunakan untuk...',
+ choices:['Mengapit kutipan langsung','Mengakhiri semua kalimat','Memisahkan kata baku','Menggantikan tanda kurung'],ans:'Mengapit kutipan langsung',
+ explain:'Tanda petik ("...") mengapit kutipan langsung yang berasal dari pembicaraan, naskah, atau bahan tertulis lain.'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Kata baku dari "resiko" adalah...',
+ choices:['Risiko','Resiko','Resiqo','Riziko'],ans:'Risiko',
+ explain:'Kata baku: risiko (bukan resiko). Serapan dari bahasa Itali "risico".'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Penulisan kata majemuk "rumah sakit" yang benar adalah...',
+ choices:['Rumah sakit','Rumah-sakit','Rumahsakit','rumah Sakit'],ans:'Rumah sakit',
+ explain:'Kata majemuk yang belum menyatu ditulis terpisah: rumah sakit, kereta api, meja tulis. Berbeda dengan yang sudah menyatu: kacamata.'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Kata baku dari "praktek" adalah...',
+ choices:['Praktik','Praktek','Practik','Prakteg'],ans:'Praktik',
+ explain:'Kata baku: praktik (bukan praktek). Serapan dari bahasa Belanda "praktijk".'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Penulisan lambang bilangan yang benar dalam kalimat formal adalah...',
+ choices:['Penduduk desa itu berjumlah 1.500 jiwa.','Penduduk desa itu berjumlah seribu lima ratus jiwa.','Penduduk desa itu berjumlah 1500 jiwa.','Penduduk desa itu berjumlah 1,500 jiwa.'],ans:'Penduduk desa itu berjumlah 1.500 jiwa.',
+ explain:'Angka besar ditulis dengan tanda titik sebagai pemisah ribuan: 1.500, bukan 1500 atau 1,500.'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Kata baku dari "photo" adalah...',
+ choices:['Foto','Photo','Phot','Fhoto'],ans:'Foto',
+ explain:'Kata baku: foto (bukan photo). Serapan dari bahasa Yunani "photos" disesuaikan ejaannya.'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Penulisan "kata sandang" yang benar adalah...',
+ choices:['Si kecil itu lucu','si kecil itu lucu','Si Kecil itu lucu','si Kecil itu lucu'],ans:'Si kecil itu lucu',
+ explain:'"si" dan "sang" ditulis dengan huruf kecil, kecuali di awal kalimat. Contoh: si kecil, sang raja.'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Kata baku dari "bis" (kendaraan umum) adalah...',
+ choices:['Bus','Bis','Biss','Buus'],ans:'Bus',
+ explain:'Kata baku: bus (bukan bis). Serapan dari bahasa Inggris "bus".'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Penulisan kata "paska" yang baku adalah...',
+ choices:['Pasca','Paska','Pascha','Pasqa'],ans:'Pasca',
+ explain:'Kata baku: pasca- (bukan paska-). Awalan pasca- berasal dari bahasa Sansekerta "pascā".'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Huruf kapital digunakan pada...',
+ choices:['Nama bangsa dan suku bangsa','Semua kata benda','Setiap kata dalam kalimat','Kata sifat saja'],ans:'Nama bangsa dan suku bangsa',
+ explain:'Huruf kapital pada nama bangsa, suku bangsa, bahasa: bangsa Indonesia, suku Jawa, bahasa Sunda.'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Kata baku dari "hakekat" adalah...',
+ choices:['Hakikat','Hakekat','Hakiqat','Haqikat'],ans:'Hakikat',
+ explain:'Kata baku: hakikat (bukan hakekat). Serapan dari bahasa Arab "haqīqah".'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Tanda elipsis (...) digunakan untuk...',
+ choices:['Menunjukkan bagian yang dihilangkan','Mengakhiri kalimat tanya','Menggantikan tanda koma','Menandai kata asing'],ans:'Menunjukkan bagian yang dihilangkan',
+ explain:'Tanda elipsis (...) menandai bahwa ada bagian kutipan yang dihilangkan atau kalimat yang terputus.'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Kata baku dari "methode" adalah...',
+ choices:['Metode','Methode','Metoda','Metod'],ans:'Metode',
+ explain:'Kata baku: metode (bukan methode). Serapan dari bahasa Belanda "methode".'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Penulisan nama jabatan yang benar adalah...',
+ choices:['Presiden Joko Widodo menerima tamu.','presiden Joko Widodo menerima tamu.','Presiden joko widodo menerima tamu.','PRESIDEN Joko Widodo menerima tamu.'],ans:'Presiden Joko Widodo menerima tamu.',
+ explain:'Nama jabatan sebelum nama orang ditulis kapital: Presiden Joko Widodo, Gubernur Ahmad.'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Kata baku dari "Nopember" adalah...',
+ choices:['November','Nopember','Novembar','Novenber'],ans:'November',
+ explain:'Kata baku: November (bukan Nopember). Nama bulan mengikuti ejaan bahasa sumber.'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Penulisan partikel "lah" yang benar adalah...',
+ choices:['Bacalah buku itu!','Baca lah buku itu!','Baca-lah buku itu!','bacalah buku itu!'],ans:'Bacalah buku itu!',
+ explain:'Partikel -lah ditulis serangkai dengan kata yang mendahuluinya: bacalah, pergilah, diamlah.'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Kata baku dari "jaman" adalah...',
+ choices:['Zaman','Jaman','Zamen','Jamen'],ans:'Zaman',
+ explain:'Kata baku: zaman (bukan jaman). Serapan dari bahasa Arab "zamān".'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Penggunaan tanda kurung yang benar adalah...',
+ choices:['Dia (mahasiswa baru) sangat rajin.','Dia [mahasiswa baru] sangat rajin.','Dia {mahasiswa baru} sangat rajin.','Dia <mahasiswa baru> sangat rajin.'],ans:'Dia (mahasiswa baru) sangat rajin.',
+ explain:'Tanda kurung (...) mengapit keterangan atau penjelasan tambahan yang bukan bagian utama kalimat.'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Kata baku dari "standart" adalah...',
+ choices:['Standar','Standart','Standard','Standerd'],ans:'Standar',
+ explain:'Kata baku: standar (bukan standart atau standard). Disesuaikan dengan pola ejaan Indonesia.'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Penulisan kata berimbuhan "me-" yang benar adalah...',
+ choices:['Mempermasalahkan','Mem-permasalahkan','Mepermasalahkan','mempermasalahkan'],ans:'Mempermasalahkan',
+ explain:'Awalan me- ditulis serangkai dengan kata dasarnya: mempermasalahkan, memperjuangkan. Di awal kalimat, huruf pertama kapital.'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Kata baku dari "sekedar" adalah...',
+ choices:['Sekadar','Sekedar','Sekadar','Sekeder'],ans:'Sekadar',
+ explain:'Kata baku: sekadar (bukan sekedar). Partikel "se-" + "kadar" = sekadar.'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Tanda seru (!) digunakan pada kalimat...',
+ choices:['Perintah dan seruan','Pertanyaan saja','Pernyataan biasa','Semua kalimat'],ans:'Perintah dan seruan',
+ explain:'Tanda seru (!) digunakan pada akhir kalimat perintah (imperatif) atau kalimat seruan yang mengungkapkan perasaan kuat.'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Kata baku dari "atlit" adalah...',
+ choices:['Atlet','Atlit','Athlet','Atlhet'],ans:'Atlet',
+ explain:'Kata baku: atlet (bukan atlit). Serapan dari bahasa Inggris "athlete".'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Penulisan nama agama yang benar adalah...',
+ choices:['Umat Islam sangat banyak di Indonesia.','Umat islam sangat banyak di Indonesia.','Umat ISLAM sangat banyak di Indonesia.','umat Islam sangat banyak di Indonesia.'],ans:'Umat Islam sangat banyak di Indonesia.',
+ explain:'Nama agama ditulis dengan huruf kapital: Islam, Kristen, Katolik, Hindu, Buddha, Konghucu.'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Kata baku dari "gladi" (latihan) adalah...',
+ choices:['Geladi','Gladi','Gladhi','Gelhadhi'],ans:'Geladi',
+ explain:'Kata baku: geladi (bukan gladi). Contoh: geladi resik, geladi bersih.'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Penulisan "per" yang benar sebagai kata depan adalah...',
+ choices:['Harga per kilogram adalah Rp5.000.','Harga perkilogram adalah Rp5.000.','Harga per-kilogram adalah Rp5.000.','Harga Per kilogram adalah Rp5.000.'],ans:'Harga per kilogram adalah Rp5.000.',
+ explain:'"per" (kata depan artinya "tiap/demi/mulai") ditulis terpisah: per kilogram, per orang, per hari.'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Kata baku dari "nomer" adalah...',
+ choices:['Nomor','Nomer','Number','Numer'],ans:'Nomor',
+ explain:'Kata baku: nomor (bukan nomer). Serapan dari bahasa Belanda "nummer".'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Penulisan kata serapan "complex" yang baku adalah...',
+ choices:['Kompleks','Complex','Kompl eks','Komplex'],ans:'Kompleks',
+ explain:'Kata baku: kompleks. Kata serapan disesuaikan: complex → kompleks.'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Tanda garis miring (/) digunakan untuk...',
+ choices:['Pengganti kata "atau" dan "per"','Mengakhiri kalimat','Pengganti tanda koma','Menandai kata asing'],ans:'Pengganti kata "atau" dan "per"',
+ explain:'Tanda garis miring (/) dipakai sebagai pengganti kata "atau", "per", atau "tiap": dan/atau, km/jam.'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Kata baku dari "subyek" adalah...',
+ choices:['Subjek','Subyek','Subjeck','Subyeck'],ans:'Subjek',
+ explain:'Kata baku: subjek (bukan subyek). Serapan dari bahasa Latin "subiectum".'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Penulisan tanggal yang benar adalah...',
+ choices:['Jakarta, 17 Agustus 1945','Jakarta, 17 agustus 1945','jakarta, 17 Agustus 1945','Jakarta, 17-Agustus-1945'],ans:'Jakarta, 17 Agustus 1945',
+ explain:'Nama bulan ditulis dengan huruf kapital: Agustus, Januari, Desember.'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Kata baku dari "obyek" adalah...',
+ choices:['Objek','Obyek','Objeck','Objeq'],ans:'Objek',
+ explain:'Kata baku: objek (bukan obyek). Serapan dari bahasa Latin "obiectum".'},
+
+{kat:'eyd',cat:'✍️ EYD & Ejaan',catColor:'#fdecea',catTxt:'#c0392b',
+ q:'Awalan "ber-" yang benar dalam kalimat adalah...',
+ choices:['Mereka berjalan kaki ke sekolah.','Mereka ber-jalan kaki ke sekolah.','Mereka berjalan-kaki ke sekolah.','Mereka Berjalan kaki ke sekolah.'],ans:'Mereka berjalan kaki ke sekolah.',
+ explain:'Awalan ber- ditulis serangkai: berjalan, berlari, berbicara. Kata majemuk "jalan kaki" tetap terpisah.'},
+
+// ══════════════════════════════════════
+// KOSAKATA (60 soal)
+// ══════════════════════════════════════
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "gigih" memiliki arti...',
+ choices:['Teguh dan tidak mudah menyerah','Malas dan tidak bersemangat','Cepat dan gesit','Lembut dan ramah'],ans:'Teguh dan tidak mudah menyerah',
+ explain:'"Gigih" = teguh hati, ulet, tidak mudah menyerah. Contoh: Dia belajar dengan gigih.'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "belia" berarti...',
+ choices:['Muda','Tua','Pintar','Kecil'],ans:'Muda',
+ explain:'"Belia" = masih muda, berusia muda. Contoh: Pada usia belia, ia sudah berprestasi.'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "nirmala" berarti...',
+ choices:['Bersih dan suci','Indah dan asri','Luas dan hijau','Teduh dan sejuk'],ans:'Bersih dan suci',
+ explain:'"Nirmala" dari bahasa Sansekerta, artinya bersih, suci, tanpa noda.'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "konkret" memiliki lawan kata...',
+ choices:['Abstrak','Nyata','Jelas','Virtual'],ans:'Abstrak',
+ explain:'"Konkret" = nyata, berwujud. Antonimnya "abstrak" = tidak berwujud.'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "kolektif" berarti...',
+ choices:['Bersama-sama','Sendiri-sendiri','Bertahap','Berurutan'],ans:'Bersama-sama',
+ explain:'"Kolektif" = bersama-sama, secara kelompok. Tanggung jawab kolektif = tanggung jawab bersama.'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "otonom" berarti...',
+ choices:['Berdiri sendiri / mandiri','Bergantung pada orang lain','Bekerja bersama','Diatur dari luar'],ans:'Berdiri sendiri / mandiri',
+ explain:'"Otonom" = berdiri sendiri, berhak mengatur diri sendiri. Otonomi daerah = kewenangan mengatur daerah sendiri.'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "efisien" berarti...',
+ choices:['Tepat guna / hemat tenaga','Boros tenaga','Lambat tetapi pasti','Banyak menghabiskan waktu'],ans:'Tepat guna / hemat tenaga',
+ explain:'"Efisien" = tepat guna, tidak membuang-buang waktu atau tenaga.'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "persuasif" berarti...',
+ choices:['Bersifat membujuk/memengaruhi','Bersifat memerintah','Bersifat melarang','Bersifat menjelaskan'],ans:'Bersifat membujuk/memengaruhi',
+ explain:'"Persuasif" = bersifat membujuk agar orang lain mau mengikuti pendapat atau ajakan.'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "konsisten" berarti...',
+ choices:['Tetap/tidak berubah pendirian','Mudah berubah-ubah','Ragu-ragu','Tidak menentu'],ans:'Tetap/tidak berubah pendirian',
+ explain:'"Konsisten" = tetap pada pendirian, tidak berubah-ubah, selaras antara ucapan dan tindakan.'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "komprehensif" berarti...',
+ choices:['Menyeluruh/lengkap','Sebagian saja','Singkat padat','Tidak jelas'],ans:'Menyeluruh/lengkap',
+ explain:'"Komprehensif" = meliputi semua aspek, menyeluruh, lengkap.'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "ambigu" berarti...',
+ choices:['Memiliki makna ganda/tidak jelas','Memiliki makna tunggal','Sangat jelas maknanya','Tidak bermakna'],ans:'Memiliki makna ganda/tidak jelas',
+ explain:'"Ambigu" = bermakna dua atau lebih, tidak jelas, menimbulkan tafsiran berbeda.'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "kontradiksi" berarti...',
+ choices:['Pertentangan/perbedaan pendapat','Persamaan pendapat','Saling setuju','Kerja sama'],ans:'Pertentangan/perbedaan pendapat',
+ explain:'"Kontradiksi" = pertentangan antara dua hal yang tidak bisa sejajar atau sama-sama benar.'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "integrasi" berarti...',
+ choices:['Penyatuan/penggabungan','Pemisahan','Penghancuran','Penolakan'],ans:'Penyatuan/penggabungan',
+ explain:'"Integrasi" = penyatuan bagian-bagian menjadi satu kesatuan yang utuh.'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "toleran" berarti...',
+ choices:['Bersikap sabar dan menghargai perbedaan','Tidak mau menghargai orang lain','Selalu memaksakan kehendak','Tidak peduli lingkungan'],ans:'Bersikap sabar dan menghargai perbedaan',
+ explain:'"Toleran" = bersifat atau bersikap menenggang (menghargai, membiarkan, membolehkan) perbedaan.'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "inovatif" berarti...',
+ choices:['Bersifat memperkenalkan hal baru','Bersifat mempertahankan hal lama','Menolak perubahan','Tidak kreatif'],ans:'Bersifat memperkenalkan hal baru',
+ explain:'"Inovatif" = bersifat memperbarui, memperkenalkan sesuatu yang baru, kreatif.'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "dedikasi" berarti...',
+ choices:['Pengabdian/kesungguhan','Kemalasan','Ketidakpedulian','Penghindaran'],ans:'Pengabdian/kesungguhan',
+ explain:'"Dedikasi" = pengorbanan tenaga, pikiran, dan waktu demi keberhasilan suatu usaha.'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "prominen" berarti...',
+ choices:['Terkenal/terkemuka','Tidak dikenal','Biasa saja','Rendahan'],ans:'Terkenal/terkemuka',
+ explain:'"Prominen" = terkenal, terkemuka, menonjol dalam suatu bidang.'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "verbal" berarti...',
+ choices:['Berkaitan dengan kata/lisan','Berkaitan dengan angka','Berkaitan dengan gambar','Berkaitan dengan gerak'],ans:'Berkaitan dengan kata/lisan',
+ explain:'"Verbal" = berhubungan dengan kata-kata atau lisan (bukan tulisan atau simbol).'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "krusial" berarti...',
+ choices:['Sangat penting/menentukan','Tidak penting','Biasa saja','Mudah dilakukan'],ans:'Sangat penting/menentukan',
+ explain:'"Krusial" = sangat penting, menentukan, tidak bisa diabaikan.'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "preventif" berarti...',
+ choices:['Bersifat mencegah','Bersifat mengobati','Bersifat menyerang','Bersifat menghancurkan'],ans:'Bersifat mencegah',
+ explain:'"Preventif" = bersifat mencegah sebelum terjadi. Tindakan preventif = tindakan pencegahan.'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "fundamental" berarti...',
+ choices:['Mendasar/pokok','Tambahan','Pelengkap','Tidak penting'],ans:'Mendasar/pokok',
+ explain:'"Fundamental" = bersifat mendasar, merupakan pokok/inti dari sesuatu.'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "progresif" berarti...',
+ choices:['Maju/berkembang ke depan','Mundur ke belakang','Diam di tempat','Tidak bergerak'],ans:'Maju/berkembang ke depan',
+ explain:'"Progresif" = menuju ke arah kemajuan, bergerak maju, berkembang.'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "imperatif" berarti...',
+ choices:['Bersifat memerintah/wajib','Bersifat meminta','Bersifat menolak','Bersifat meragukan'],ans:'Bersifat memerintah/wajib',
+ explain:'"Imperatif" = bersifat memerintah atau mengharuskan; juga berarti kalimat perintah.'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "relevan" berarti...',
+ choices:['Berkaitan/sesuai dengan pokok masalah','Tidak berkaitan','Berlawanan','Menyimpang'],ans:'Berkaitan/sesuai dengan pokok masalah',
+ explain:'"Relevan" = bersangkut-paut, sesuai, ada kaitannya dengan pokok masalah yang dibicarakan.'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "koherensi" berarti...',
+ choices:['Kepaduan/keterkaitan kalimat','Ketidakpaduan','Pemisahan ide','Kontradiksi ide'],ans:'Kepaduan/keterkaitan kalimat',
+ explain:'"Koherensi" = kepaduan dan keterkaitan antar bagian sehingga membentuk kesatuan yang logis.'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "retorika" berarti...',
+ choices:['Seni berbicara yang efektif','Seni melukis','Seni menyanyi','Seni menari'],ans:'Seni berbicara yang efektif',
+ explain:'"Retorika" = seni atau kemampuan berbicara dan menulis secara efektif untuk memengaruhi pendengar.'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "polemik" berarti...',
+ choices:['Perdebatan/pertukaran pendapat','Kesepakatan bersama','Perjanjian damai','Kerja sama'],ans:'Perdebatan/pertukaran pendapat',
+ explain:'"Polemik" = pertukaran pendapat tentang suatu masalah dalam tulisan atau debat.'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "konsekuensi" berarti...',
+ choices:['Akibat/hasil dari suatu tindakan','Penyebab suatu kejadian','Tujuan yang dicapai','Cara melakukan sesuatu'],ans:'Akibat/hasil dari suatu tindakan',
+ explain:'"Konsekuensi" = akibat yang ditimbulkan dari suatu tindakan atau keputusan.'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "pragmatis" berarti...',
+ choices:['Berorientasi pada hasil praktis','Berorientasi pada teori saja','Berorientasi pada perasaan','Berorientasi pada tradisi'],ans:'Berorientasi pada hasil praktis',
+ explain:'"Pragmatis" = bersifat mengutamakan segi praktis dan kegunaan nyata dalam kehidupan.'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "redundan" berarti...',
+ choices:['Berlebihan/mubazir','Sangat diperlukan','Tepat sasaran','Padat berisi'],ans:'Berlebihan/mubazir',
+ explain:'"Redundan" = berlebih, mubazir, mengulang informasi yang sudah disampaikan sebelumnya.'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "ironi" berarti...',
+ choices:['Kebalikan dari yang diharapkan','Sesuai dengan yang diharapkan','Hal yang menyenangkan','Hal yang biasa'],ans:'Kebalikan dari yang diharapkan',
+ explain:'"Ironi" = kejadian atau pernyataan yang bertentangan dengan harapan; sindiran halus.'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "narasi" berarti...',
+ choices:['Cerita/kisah tentang suatu peristiwa','Penjelasan ilmiah','Argumen pendapat','Deskripsi tempat'],ans:'Cerita/kisah tentang suatu peristiwa',
+ explain:'"Narasi" = teks yang menceritakan suatu peristiwa secara kronologis, ada tokoh dan alur.'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "eksposisi" dalam konteks teks berarti...',
+ choices:['Pemaparan/penjelasan','Cerita fiksi','Ajakan berbuat','Gambar situasi'],ans:'Pemaparan/penjelasan',
+ explain:'"Eksposisi" = teks yang bertujuan memaparkan, menjelaskan, atau menerangkan sesuatu secara informatif.'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "argumentasi" berarti...',
+ choices:['Teks yang membuktikan kebenaran pendapat','Teks yang berisi cerita','Teks yang menggambarkan objek','Teks yang menceritakan urutan'],ans:'Teks yang membuktikan kebenaran pendapat',
+ explain:'"Argumentasi" = teks yang berisi pendapat disertai alasan dan bukti untuk meyakinkan pembaca.'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "deskripsi" berarti...',
+ choices:['Penggambaran/pelukisan objek','Cerita berurutan','Pendapat beserta alasan','Ajakan untuk bertindak'],ans:'Penggambaran/pelukisan objek',
+ explain:'"Deskripsi" = teks yang menggambarkan objek (orang, tempat, benda) secara rinci sehingga pembaca seolah melihatnya.'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "leksikon" berarti...',
+ choices:['Kosakata/perbendaharaan kata','Tanda baca','Imbuhan kata','Jenis kalimat'],ans:'Kosakata/perbendaharaan kata',
+ explain:'"Leksikon" = kosakata suatu bahasa; juga berarti kamus.'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "diksi" berarti...',
+ choices:['Pilihan kata yang tepat','Tanda baca yang tepat','Imbuhan yang tepat','Kalimat yang panjang'],ans:'Pilihan kata yang tepat',
+ explain:'"Diksi" = pilihan kata yang digunakan dalam suatu karya atau tuturan untuk mendapatkan efek tertentu.'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "konfrontasi" berarti...',
+ choices:['Perhadapan langsung/pertentangan','Kerja sama','Perdamaian','Persahabatan'],ans:'Perhadapan langsung/pertentangan',
+ explain:'"Konfrontasi" = perhadapan (pertikaian, persaingan) secara langsung antara dua pihak yang berlawanan.'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "determinasi" berarti...',
+ choices:['Tekad/keteguhan hati','Keraguan hati','Kebingungan pikiran','Kemalasan diri'],ans:'Tekad/keteguhan hati',
+ explain:'"Determinasi" = tekad yang kuat, keteguhan hati untuk mencapai tujuan.'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "fenomena" berarti...',
+ choices:['Hal/kejadian yang dapat diamati','Hal yang tidak nyata','Khayalan belaka','Teori ilmiah'],ans:'Hal/kejadian yang dapat diamati',
+ explain:'"Fenomena" = hal-hal yang dapat disaksikan dengan pancaindra dan dapat diterangkan secara ilmiah.'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "hegemoni" berarti...',
+ choices:['Dominasi/pengaruh yang kuat','Kesetaraan semua pihak','Kelemahan suatu kelompok','Persatuan semua golongan'],ans:'Dominasi/pengaruh yang kuat',
+ explain:'"Hegemoni" = kepemimpinan atau dominasi suatu negara/kelompok atas yang lain.'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "hipokrisi" berarti...',
+ choices:['Kemunafikan/kepura-puraan','Kejujuran','Ketulusan','Kebenaran'],ans:'Kemunafikan/kepura-puraan',
+ explain:'"Hipokrisi" = sikap pura-pura atau kemunafikan; berpura-pura memiliki kualitas atau kepercayaan yang tidak dimiliki.'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "ideologi" berarti...',
+ choices:['Kumpulan gagasan/pandangan hidup','Satu pendapat saja','Benda nyata','Perasaan seseorang'],ans:'Kumpulan gagasan/pandangan hidup',
+ explain:'"Ideologi" = kumpulan konsep bersistem yang dijadikan asas pendapat yang memberikan arah dan tujuan untuk kelangsungan hidup.'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "inklusif" berarti...',
+ choices:['Merangkul semua pihak','Mengecualikan sebagian','Menutup diri','Membatasi kelompok'],ans:'Merangkul semua pihak',
+ explain:'"Inklusif" = termasuk atau mengikutsertakan semua pihak; menyeluruh.'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "eufemisme" berarti...',
+ choices:['Ungkapan halus pengganti kata yang kasar','Ungkapan berlebihan','Ungkapan langsung dan kasar','Ungkapan yang tidak bermakna'],ans:'Ungkapan halus pengganti kata yang kasar',
+ explain:'"Eufemisme" = ungkapan yang lebih halus sebagai pengganti ungkapan yang dirasakan kasar. Contoh: "meninggal" → "berpulang".'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "provokasi" berarti...',
+ choices:['Tindakan yang merangsang kemarahan','Tindakan yang meredam konflik','Tindakan perdamaian','Tindakan persatuan'],ans:'Tindakan yang merangsang kemarahan',
+ explain:'"Provokasi" = perbuatan untuk membangkitkan kemarahan, membuat orang berbuat sesuatu yang tidak diinginkan.'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "negosiasi" berarti...',
+ choices:['Perundingan untuk mencapai kesepakatan','Pertengkaran yang sengit','Paksaan sepihak','Penolakan mutlak'],ans:'Perundingan untuk mencapai kesepakatan',
+ explain:'"Negosiasi" = proses tawar-menawar untuk mencapai kesepakatan yang menguntungkan semua pihak.'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "empiris" berarti...',
+ choices:['Berdasarkan pengalaman/bukti nyata','Berdasarkan khayalan','Berdasarkan teori saja','Berdasarkan tradisi'],ans:'Berdasarkan pengalaman/bukti nyata',
+ explain:'"Empiris" = berdasarkan pengalaman atau percobaan yang dapat diamati dan dibuktikan secara nyata.'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "partisipasi" berarti...',
+ choices:['Keikutsertaan/peran aktif','Penolakan keterlibatan','Pengamatan pasif','Keengganan berperan'],ans:'Keikutsertaan/peran aktif',
+ explain:'"Partisipasi" = keikutsertaan, turut berperan aktif dalam suatu kegiatan.'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "mediasi" berarti...',
+ choices:['Upaya penyelesaian konflik melalui pihak ketiga','Pertikaian antar dua pihak','Penghukuman satu pihak','Penolakan semua pihak'],ans:'Upaya penyelesaian konflik melalui pihak ketiga',
+ explain:'"Mediasi" = proses pengikutsertaan pihak ketiga yang netral untuk membantu penyelesaian sengketa.'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "legitimasi" berarti...',
+ choices:['Pengakuan keabsahan/kebenaran','Pengingkaran keabsahan','Penolakan hukum','Pelanggaran aturan'],ans:'Pengakuan keabsahan/kebenaran',
+ explain:'"Legitimasi" = pengakuan yang diberikan oleh masyarakat atau hukum terhadap keabsahan suatu kekuasaan.'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "korupsi" secara harfiah berarti...',
+ choices:['Busuk/rusak','Indah','Bersih','Jujur'],ans:'Busuk/rusak',
+ explain:'"Korupsi" dari bahasa Latin "corruptio" = kerusakan. Korupsi = penyalahgunaan wewenang untuk keuntungan pribadi.'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "rekonsiliasi" berarti...',
+ choices:['Pemulihan hubungan/perdamaian','Permusuhan kembali','Peperangan baru','Penghancuran'],ans:'Pemulihan hubungan/perdamaian',
+ explain:'"Rekonsiliasi" = upaya memperbaiki hubungan yang rusak, pemulihan perdamaian setelah konflik.'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "resistensi" berarti...',
+ choices:['Perlawanan/ketahanan','Penerimaan penuh','Kepatuhan total','Persetujuan bulat'],ans:'Perlawanan/ketahanan',
+ explain:'"Resistensi" = daya tahan, kemampuan untuk bertahan atau menolak terhadap sesuatu.'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "kuantitas" berarti...',
+ choices:['Jumlah/banyaknya','Mutu/kualitasnya','Ukuran panjangnya','Bobot beratnya'],ans:'Jumlah/banyaknya',
+ explain:'"Kuantitas" = jumlah, banyaknya sesuatu. Berbeda dengan "kualitas" = mutu.'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "orientasi" berarti...',
+ choices:['Penentuan sikap/arah','Kebingungan arah','Kehilangan tujuan','Penolakan tujuan'],ans:'Penentuan sikap/arah',
+ explain:'"Orientasi" = peninjauan untuk menentukan sikap atau posisi; juga bagian pembuka dalam teks narasi.'},
+
+// ══════════════════════════════════════
+// SINONIM & ANTONIM (50 soal)
+// ══════════════════════════════════════
+{kat:'sinonim',cat:'🔁 Sinonim & Antonim',catColor:'#e8f8ee',catTxt:'#1e7e4a',
+ q:'Sinonim dari kata "cantik" adalah...',
+ choices:['Elok','Jelek','Buruk','Biasa'],ans:'Elok',
+ explain:'Sinonim cantik: elok, indah, molek, rupawan, ayu.'},
+
+{kat:'sinonim',cat:'🔁 Sinonim & Antonim',catColor:'#e8f8ee',catTxt:'#1e7e4a',
+ q:'Antonim dari kata "rajin" adalah...',
+ choices:['Malas','Cerdas','Lambat','Diam'],ans:'Malas',
+ explain:'Antonim rajin: malas, ogah-ogahan. Sinonim rajin: giat, tekun, ulet.'},
+
+{kat:'sinonim',cat:'🔁 Sinonim & Antonim',catColor:'#e8f8ee',catTxt:'#1e7e4a',
+ q:'Antonim dari kata "dermawan" adalah...',
+ choices:['Kikir','Miskin','Kaya','Sedih'],ans:'Kikir',
+ explain:'Antonim dermawan: kikir, pelit, bakhil. Dermawan = suka memberi, murah hati.'},
+
+{kat:'sinonim',cat:'🔁 Sinonim & Antonim',catColor:'#e8f8ee',catTxt:'#1e7e4a',
+ q:'Sinonim dari kata "besar" adalah...',
+ choices:['Raya','Kecil','Sempit','Tipis'],ans:'Raya',
+ explain:'Sinonim besar: raya, agung, besar. Contoh: jalan raya = jalan besar.'},
+
+{kat:'sinonim',cat:'🔁 Sinonim & Antonim',catColor:'#e8f8ee',catTxt:'#1e7e4a',
+ q:'Antonim dari kata "sombong" adalah...',
+ choices:['Rendah hati','Marah','Sedih','Keras'],ans:'Rendah hati',
+ explain:'Antonim sombong: rendah hati, tawadhu, bersahaja. Sombong = angkuh, takabur.'},
+
+{kat:'sinonim',cat:'🔁 Sinonim & Antonim',catColor:'#e8f8ee',catTxt:'#1e7e4a',
+ q:'Sinonim dari kata "cepat" adalah...',
+ choices:['Lekas','Lambat','Diam','Perlahan'],ans:'Lekas',
+ explain:'Sinonim cepat: lekas, segera, kilat, gesit. Antonim: lambat, perlahan.'},
+
+{kat:'sinonim',cat:'🔁 Sinonim & Antonim',catColor:'#e8f8ee',catTxt:'#1e7e4a',
+ q:'Antonim dari kata "terang" adalah...',
+ choices:['Gelap','Bersinar','Cerah','Putih'],ans:'Gelap',
+ explain:'Antonim terang: gelap, suram. Sinonim terang: cerah, bersinar, cahaya.'},
+
+{kat:'sinonim',cat:'🔁 Sinonim & Antonim',catColor:'#e8f8ee',catTxt:'#1e7e4a',
+ q:'Sinonim dari kata "berani" adalah...',
+ choices:['Gagah','Penakut','Lemah','Diam'],ans:'Gagah',
+ explain:'Sinonim berani: gagah, perkasa, tidak gentar. Antonim: penakut, pengecut, ciut.'},
+
+{kat:'sinonim',cat:'🔁 Sinonim & Antonim',catColor:'#e8f8ee',catTxt:'#1e7e4a',
+ q:'Antonim dari kata "kaya" adalah...',
+ choices:['Miskin','Dermawan','Kikir','Hemat'],ans:'Miskin',
+ explain:'Antonim kaya: miskin, papa, melarat. Sinonim kaya: berada, makmur, berlimpah.'},
+
+{kat:'sinonim',cat:'🔁 Sinonim & Antonim',catColor:'#e8f8ee',catTxt:'#1e7e4a',
+ q:'Sinonim dari kata "pandai" adalah...',
+ choices:['Cerdas','Bodoh','Malas','Lambat'],ans:'Cerdas',
+ explain:'Sinonim pandai: cerdas, pintar, cakap, bijak. Antonim: bodoh, dungu, bebal.'},
+
+{kat:'sinonim',cat:'🔁 Sinonim & Antonim',catColor:'#e8f8ee',catTxt:'#1e7e4a',
+ q:'Antonim dari kata "panjang" adalah...',
+ choices:['Pendek','Lebar','Tinggi','Luas'],ans:'Pendek',
+ explain:'Antonim panjang: pendek, singkat. Sinonim panjang: jauh, luas (dalam konteks tertentu).'},
+
+{kat:'sinonim',cat:'🔁 Sinonim & Antonim',catColor:'#e8f8ee',catTxt:'#1e7e4a',
+ q:'Sinonim dari kata "sedih" adalah...',
+ choices:['Duka','Gembira','Bahagia','Riang'],ans:'Duka',
+ explain:'Sinonim sedih: duka, pilu, murung, nestapa, sendu. Antonim: gembira, bahagia, riang.'},
+
+{kat:'sinonim',cat:'🔁 Sinonim & Antonim',catColor:'#e8f8ee',catTxt:'#1e7e4a',
+ q:'Antonim dari kata "murah" adalah...',
+ choices:['Mahal','Gratis','Hemat','Boros'],ans:'Mahal',
+ explain:'Antonim murah: mahal, tinggi harganya. Sinonim murah: terjangkau, miring.'},
+
+{kat:'sinonim',cat:'🔁 Sinonim & Antonim',catColor:'#e8f8ee',catTxt:'#1e7e4a',
+ q:'Sinonim dari kata "bagus" adalah...',
+ choices:['Indah','Jelek','Buruk','Rusak'],ans:'Indah',
+ explain:'Sinonim bagus: indah, elok, cantik, molek. Antonim: jelek, buruk, rusak.'},
+
+{kat:'sinonim',cat:'🔁 Sinonim & Antonim',catColor:'#e8f8ee',catTxt:'#1e7e4a',
+ q:'Antonim dari kata "keras" adalah...',
+ choices:['Lunak','Lembut','Keduanya benar','Kasar'],ans:'Lunak',
+ explain:'Antonim keras: lunak, lembut, empuk. Dalam konteks suara: pelan, lirih.'},
+
+{kat:'sinonim',cat:'🔁 Sinonim & Antonim',catColor:'#e8f8ee',catTxt:'#1e7e4a',
+ q:'Sinonim dari kata "tua" adalah...',
+ choices:['Uzur','Muda','Belia','Remaja'],ans:'Uzur',
+ explain:'Sinonim tua: uzur, renta, lanjut usia, sepuh. Antonim: muda, belia, remaja.'},
+
+{kat:'sinonim',cat:'🔁 Sinonim & Antonim',catColor:'#e8f8ee',catTxt:'#1e7e4a',
+ q:'Antonim dari kata "awal" adalah...',
+ choices:['Akhir','Tengah','Pertama','Mulai'],ans:'Akhir',
+ explain:'Antonim awal: akhir, penghabisan, penutup. Sinonim awal: permulaan, pertama, mula.'},
+
+{kat:'sinonim',cat:'🔁 Sinonim & Antonim',catColor:'#e8f8ee',catTxt:'#1e7e4a',
+ q:'Sinonim dari kata "riang" adalah...',
+ choices:['Gembira','Sedih','Duka','Murung'],ans:'Gembira',
+ explain:'Sinonim riang: gembira, bahagia, sukacita, ceria. Antonim: sedih, duka, murung.'},
+
+{kat:'sinonim',cat:'🔁 Sinonim & Antonim',catColor:'#e8f8ee',catTxt:'#1e7e4a',
+ q:'Antonim dari kata "aktif" adalah...',
+ choices:['Pasif','Dinamis','Giat','Sibuk'],ans:'Pasif',
+ explain:'Antonim aktif: pasif, tidak aktif. Aktif = giat, bersemangat, produktif.'},
+
+{kat:'sinonim',cat:'🔁 Sinonim & Antonim',catColor:'#e8f8ee',catTxt:'#1e7e4a',
+ q:'Sinonim dari kata "bijak" adalah...',
+ choices:['Arif','Bodoh','Dungu','Ceroboh'],ans:'Arif',
+ explain:'Sinonim bijak: arif, bestari, cendekia, bijaksana. Antonim: bodoh, dungu, ceroboh.'},
+
+{kat:'sinonim',cat:'🔁 Sinonim & Antonim',catColor:'#e8f8ee',catTxt:'#1e7e4a',
+ q:'Antonim dari kata "kuat" adalah...',
+ choices:['Lemah','Tegar','Kokoh','Perkasa'],ans:'Lemah',
+ explain:'Antonim kuat: lemah, lunglai, rapuh. Sinonim kuat: tegar, kokoh, perkasa, gagah.'},
+
+{kat:'sinonim',cat:'🔁 Sinonim & Antonim',catColor:'#e8f8ee',catTxt:'#1e7e4a',
+ q:'Sinonim dari kata "baik" adalah...',
+ choices:['Mulia','Jahat','Buruk','Curang'],ans:'Mulia',
+ explain:'Sinonim baik: mulia, terpuji, luhur, berbudi. Antonim: jahat, buruk, tercela.'},
+
+{kat:'sinonim',cat:'🔁 Sinonim & Antonim',catColor:'#e8f8ee',catTxt:'#1e7e4a',
+ q:'Antonim dari kata "maju" adalah...',
+ choices:['Mundur','Menerus','Maju terus','Berkembang'],ans:'Mundur',
+ explain:'Antonim maju: mundur, surut. Sinonim maju: berkembang, progresif, meningkat.'},
+
+{kat:'sinonim',cat:'🔁 Sinonim & Antonim',catColor:'#e8f8ee',catTxt:'#1e7e4a',
+ q:'Sinonim dari kata "jujur" adalah...',
+ choices:['Amanah','Bohong','Curang','Dusta'],ans:'Amanah',
+ explain:'Sinonim jujur: amanah, lurus, tulus, benar. Antonim: bohong, curang, dusta.'},
+
+{kat:'sinonim',cat:'🔁 Sinonim & Antonim',catColor:'#e8f8ee',catTxt:'#1e7e4a',
+ q:'Antonim dari kata "kasar" adalah...',
+ choices:['Halus','Keras','Kuat','Besar'],ans:'Halus',
+ explain:'Antonim kasar: halus, lembut. Kasar bisa berarti tekstur atau perilaku.'},
+
+{kat:'sinonim',cat:'🔁 Sinonim & Antonim',catColor:'#e8f8ee',catTxt:'#1e7e4a',
+ q:'Sinonim dari kata "mulai" adalah...',
+ choices:['Memulai','Mengakhiri','Selesai','Berhenti'],ans:'Memulai',
+ explain:'Sinonim mulai: mengawali, memulai, mengmulai. Antonim: mengakhiri, menyelesaikan, berhenti.'},
+
+{kat:'sinonim',cat:'🔁 Sinonim & Antonim',catColor:'#e8f8ee',catTxt:'#1e7e4a',
+ q:'Antonim dari kata "hidup" adalah...',
+ choices:['Mati','Sehat','Kuat','Aktif'],ans:'Mati',
+ explain:'Antonim hidup: mati, wafat (untuk manusia), mati suri. Sinonim hidup: eksis, ada, bernyawa.'},
+
+{kat:'sinonim',cat:'🔁 Sinonim & Antonim',catColor:'#e8f8ee',catTxt:'#1e7e4a',
+ q:'Sinonim dari kata "takut" adalah...',
+ choices:['Gentar','Berani','Gagah','Tegar'],ans:'Gentar',
+ explain:'Sinonim takut: gentar, cemas, khawatir, was-was, ngeri. Antonim: berani, gagah, tegar.'},
+
+{kat:'sinonim',cat:'🔁 Sinonim & Antonim',catColor:'#e8f8ee',catTxt:'#1e7e4a',
+ q:'Antonim dari kata "lebar" adalah...',
+ choices:['Sempit','Panjang','Tinggi','Tebal'],ans:'Sempit',
+ explain:'Antonim lebar: sempit, sesak. Sinonim lebar: luas, lapang, bidang.'},
+
+{kat:'sinonim',cat:'🔁 Sinonim & Antonim',catColor:'#e8f8ee',catTxt:'#1e7e4a',
+ q:'Sinonim dari kata "naik" adalah...',
+ choices:['Meningkat','Turun','Menurun','Jatuh'],ans:'Meningkat',
+ explain:'Sinonim naik: meningkat, mendaki, tanjak. Antonim: turun, menurun, jatuh.'},
+
+{kat:'sinonim',cat:'🔁 Sinonim & Antonim',catColor:'#e8f8ee',catTxt:'#1e7e4a',
+ q:'Antonim dari kata "gelap" adalah...',
+ choices:['Terang','Hitam','Suram','Redup'],ans:'Terang',
+ explain:'Antonim gelap: terang, bercahaya, bersinar. Sinonim gelap: gelita, kelam, suram, muram.'},
+
+{kat:'sinonim',cat:'🔁 Sinonim & Antonim',catColor:'#e8f8ee',catTxt:'#1e7e4a',
+ q:'Sinonim dari kata "lama" adalah...',
+ choices:['Lawas','Baru','Segar','Modern'],ans:'Lawas',
+ explain:'Sinonim lama: lawas, usang, kuno. Antonim: baru, segar, modern.'},
+
+{kat:'sinonim',cat:'🔁 Sinonim & Antonim',catColor:'#e8f8ee',catTxt:'#1e7e4a',
+ q:'Antonim dari kata "sempit" adalah...',
+ choices:['Lapang','Sesak','Kecil','Padat'],ans:'Lapang',
+ explain:'Antonim sempit: lapang, lebar, luas, longgar. Sinonim sempit: sesak, sumpek, pengap.'},
+
+{kat:'sinonim',cat:'🔁 Sinonim & Antonim',catColor:'#e8f8ee',catTxt:'#1e7e4a',
+ q:'Sinonim dari kata "menangis" adalah...',
+ choices:['Meraung','Tertawa','Tergelak','Bergembira'],ans:'Meraung',
+ explain:'Sinonim menangis: meraung, terisak, merintih, mengerang (bergantung intensitas).'},
+
+{kat:'sinonim',cat:'🔁 Sinonim & Antonim',catColor:'#e8f8ee',catTxt:'#1e7e4a',
+ q:'Antonim dari kata "percaya" adalah...',
+ choices:['Ragu','Yakin','Optimis','Pasti'],ans:'Ragu',
+ explain:'Antonim percaya: ragu, syak wasangka, tidak yakin. Sinonim percaya: yakin, percayai, iman.'},
+
+{kat:'sinonim',cat:'🔁 Sinonim & Antonim',catColor:'#e8f8ee',catTxt:'#1e7e4a',
+ q:'Sinonim dari kata "gembira" adalah...',
+ choices:['Sukacita','Duka','Sedih','Murung'],ans:'Sukacita',
+ explain:'Sinonim gembira: sukacita, riang, bahagia, senang, ceria, suka. Antonim: duka, sedih.'},
+
+{kat:'sinonim',cat:'🔁 Sinonim & Antonim',catColor:'#e8f8ee',catTxt:'#1e7e4a',
+ q:'Antonim dari kata "sopan" adalah...',
+ choices:['Kurang ajar','Santun','Terpuji','Mulia'],ans:'Kurang ajar',
+ explain:'Antonim sopan: kurang ajar, tidak sopan, lancang. Sinonim sopan: santun, terpuji, beradab.'},
+
+{kat:'sinonim',cat:'🔁 Sinonim & Antonim',catColor:'#e8f8ee',catTxt:'#1e7e4a',
+ q:'Sinonim dari kata "hebat" adalah...',
+ choices:['Luar biasa','Biasa saja','Buruk','Sederhana'],ans:'Luar biasa',
+ explain:'Sinonim hebat: luar biasa, dahsyat, mengagumkan, menakjubkan. Antonim: biasa, sederhana.'},
+
+{kat:'sinonim',cat:'🔁 Sinonim & Antonim',catColor:'#e8f8ee',catTxt:'#1e7e4a',
+ q:'Antonim dari kata "dingin" adalah...',
+ choices:['Panas','Sejuk','Segar','Dingin'],ans:'Panas',
+ explain:'Antonim dingin: panas, hangat, gerah. Sinonim dingin: sejuk, segar (tergantung konteks).'},
+
+{kat:'sinonim',cat:'🔁 Sinonim & Antonim',catColor:'#e8f8ee',catTxt:'#1e7e4a',
+ q:'Sinonim dari kata "rumit" adalah...',
+ choices:['Kompleks','Mudah','Sederhana','Ringan'],ans:'Kompleks',
+ explain:'Sinonim rumit: kompleks, pelik, sulit, susah, ruwet. Antonim: mudah, sederhana, gampang.'},
+
+{kat:'sinonim',cat:'🔁 Sinonim & Antonim',catColor:'#e8f8ee',catTxt:'#1e7e4a',
+ q:'Antonim dari kata "sama" adalah...',
+ choices:['Berbeda','Serupa','Persis','Identik'],ans:'Berbeda',
+ explain:'Antonim sama: berbeda, lain, tidak sama. Sinonim sama: serupa, persis, identik.'},
+
+{kat:'sinonim',cat:'🔁 Sinonim & Antonim',catColor:'#e8f8ee',catTxt:'#1e7e4a',
+ q:'Sinonim dari kata "benci" adalah...',
+ choices:['Muak','Cinta','Sayang','Suka'],ans:'Muak',
+ explain:'Sinonim benci: muak, jijik, antipati. Antonim: cinta, sayang, suka.'},
+
+{kat:'sinonim',cat:'🔁 Sinonim & Antonim',catColor:'#e8f8ee',catTxt:'#1e7e4a',
+ q:'Antonim dari kata "bersatu" adalah...',
+ choices:['Bercerai','Bergabung','Bersama','Bersinergi'],ans:'Bercerai',
+ explain:'Antonim bersatu: bercerai, berpisah, berpecah. Sinonim bersatu: bergabung, bersama, bersinergi.'},
+
+{kat:'sinonim',cat:'🔁 Sinonim & Antonim',catColor:'#e8f8ee',catTxt:'#1e7e4a',
+ q:'Sinonim dari kata "terkenal" adalah...',
+ choices:['Masyhur','Tidak dikenal','Biasa','Tersembunyi'],ans:'Masyhur',
+ explain:'Sinonim terkenal: masyhur, termasyur, populer, kondang, kesohor. Antonim: tidak dikenal.'},
+
+{kat:'sinonim',cat:'🔁 Sinonim & Antonim',catColor:'#e8f8ee',catTxt:'#1e7e4a',
+ q:'Antonim dari kata "dalam" adalah...',
+ choices:['Dangkal','Luas','Tinggi','Lebar'],ans:'Dangkal',
+ explain:'Antonim dalam: dangkal, cetek. Sinonim dalam: jauh ke bawah, mendalam.'},
+
+{kat:'sinonim',cat:'🔁 Sinonim & Antonim',catColor:'#e8f8ee',catTxt:'#1e7e4a',
+ q:'Sinonim dari kata "wafat" adalah...',
+ choices:['Meninggal','Lahir','Hidup','Sehat'],ans:'Meninggal',
+ explain:'Sinonim wafat: meninggal, mangkat, gugur, berpulang. Antonim: lahir, hidup.'},
+
+{kat:'sinonim',cat:'🔁 Sinonim & Antonim',catColor:'#e8f8ee',catTxt:'#1e7e4a',
+ q:'Antonim dari kata "cerah" adalah...',
+ choices:['Mendung','Bersinar','Cerah','Terang'],ans:'Mendung',
+ explain:'Antonim cerah: mendung, berawan, gelap. Sinonim cerah: terang, bersinar, bercahaya.'},
+
+// ══════════════════════════════════════
+// KALIMAT & PARAGRAF (50 soal)
+// ══════════════════════════════════════
+{kat:'kalimat',cat:'📝 Kalimat & Paragraf',catColor:'#f0ebff',catTxt:'#7c3aed',
+ q:'Kalimat utama paragraf biasanya berisi...',
+ choices:['Gagasan pokok/ide utama','Contoh-contoh pendukung','Kesimpulan saja','Pertanyaan retoris'],ans:'Gagasan pokok/ide utama',
+ explain:'Kalimat utama = kalimat yang mengandung gagasan pokok. Kalimat lain = kalimat penjelas.'},
+
+{kat:'kalimat',cat:'📝 Kalimat & Paragraf',catColor:'#f0ebff',catTxt:'#7c3aed',
+ q:'Kalimat "Buku itu dibaca oleh Ani." adalah contoh kalimat...',
+ choices:['Pasif','Aktif','Majemuk','Tanya'],ans:'Pasif',
+ explain:'Kalimat pasif: subjek dikenai pekerjaan, predikat berawalan di-. "dibaca" adalah bentuk pasif.'},
+
+{kat:'kalimat',cat:'📝 Kalimat & Paragraf',catColor:'#f0ebff',catTxt:'#7c3aed',
+ q:'Konjungsi yang menyatakan pertentangan adalah...',
+ choices:['Tetapi','Dan','Serta','Kemudian'],ans:'Tetapi',
+ explain:'Konjungsi pertentangan: tetapi, namun, akan tetapi, melainkan. Dan/serta = penambahan.'},
+
+{kat:'kalimat',cat:'📝 Kalimat & Paragraf',catColor:'#f0ebff',catTxt:'#7c3aed',
+ q:'Paragraf deduktif adalah paragraf yang kalimat utamanya berada di...',
+ choices:['Awal paragraf','Akhir paragraf','Tengah paragraf','Awal dan akhir'],ans:'Awal paragraf',
+ explain:'Deduktif = kalimat utama di awal. Induktif = di akhir. Campuran = di awal dan akhir.'},
+
+{kat:'kalimat',cat:'📝 Kalimat & Paragraf',catColor:'#f0ebff',catTxt:'#7c3aed',
+ q:'Kalimat majemuk setara dihubungkan dengan konjungsi...',
+ choices:['Dan, tetapi, atau','Karena, sehingga','Meskipun, walaupun','Bahwa, agar'],ans:'Dan, tetapi, atau',
+ explain:'Majemuk setara: kedua klausa setara, dihubungkan "dan, tetapi, atau, lalu, kemudian".'},
+
+{kat:'kalimat',cat:'📝 Kalimat & Paragraf',catColor:'#f0ebff',catTxt:'#7c3aed',
+ q:'Kalimat "Meskipun hujan, dia tetap pergi." adalah kalimat majemuk...',
+ choices:['Bertingkat','Setara','Tunggal','Campuran'],ans:'Bertingkat',
+ explain:'Majemuk bertingkat: ada induk kalimat dan anak kalimat. "Meskipun hujan" = anak kalimat.'},
+
+{kat:'kalimat',cat:'📝 Kalimat & Paragraf',catColor:'#f0ebff',catTxt:'#7c3aed',
+ q:'Konjungsi "karena" menyatakan hubungan...',
+ choices:['Sebab-akibat','Pertentangan','Penambahan','Urutan waktu'],ans:'Sebab-akibat',
+ explain:'"Karena" = konjungsi sebab. Contoh: Dia tidak masuk karena sakit. Akibat = maka, sehingga.'},
+
+{kat:'kalimat',cat:'📝 Kalimat & Paragraf',catColor:'#f0ebff',catTxt:'#7c3aed',
+ q:'Unsur kalimat yang wajib ada adalah...',
+ choices:['Subjek dan predikat','Objek dan pelengkap','Keterangan dan objek','Objek saja'],ans:'Subjek dan predikat',
+ explain:'Unsur wajib kalimat: subjek (S) dan predikat (P). Objek (O), pelengkap (Pel), keterangan (K) bersifat manasuka.'},
+
+{kat:'kalimat',cat:'📝 Kalimat & Paragraf',catColor:'#f0ebff',catTxt:'#7c3aed',
+ q:'Pada kalimat "Ibu memasak nasi." kata "nasi" berfungsi sebagai...',
+ choices:['Objek','Subjek','Predikat','Keterangan'],ans:'Objek',
+ explain:'"Ibu" = subjek, "memasak" = predikat, "nasi" = objek (dikenai pekerjaan).'},
+
+{kat:'kalimat',cat:'📝 Kalimat & Paragraf',catColor:'#f0ebff',catTxt:'#7c3aed',
+ q:'Kalimat "Dia berlari dengan cepat." mengandung keterangan...',
+ choices:['Cara','Tempat','Waktu','Tujuan'],ans:'Cara',
+ explain:'"Dengan cepat" = keterangan cara (menjelaskan bagaimana suatu perbuatan dilakukan).'},
+
+{kat:'kalimat',cat:'📝 Kalimat & Paragraf',catColor:'#f0ebff',catTxt:'#7c3aed',
+ q:'Konjungsi "supaya" menyatakan...',
+ choices:['Tujuan','Sebab','Akibat','Pertentangan'],ans:'Tujuan',
+ explain:'"Supaya/agar" = konjungsi tujuan. Contoh: Belajar supaya pintar. Mengandung maksud/tujuan.'},
+
+{kat:'kalimat',cat:'📝 Kalimat & Paragraf',catColor:'#f0ebff',catTxt:'#7c3aed',
+ q:'Paragraf yang kalimat utamanya di akhir disebut paragraf...',
+ choices:['Induktif','Deduktif','Campuran','Deskriptif'],ans:'Induktif',
+ explain:'Induktif = kalimat utama di akhir, diawali penjelasan/contoh lalu disimpulkan.'},
+
+{kat:'kalimat',cat:'📝 Kalimat & Paragraf',catColor:'#f0ebff',catTxt:'#7c3aed',
+ q:'Kalimat langsung adalah kalimat yang...',
+ choices:['Mengutip ucapan langsung seseorang','Menceritakan peristiwa','Mendeskripsikan tempat','Menyatakan pendapat'],ans:'Mengutip ucapan langsung seseorang',
+ explain:'Kalimat langsung = mengutip tepat ucapan seseorang, diapit tanda petik. Contoh: Ibu berkata, "Ayo makan!"'},
+
+{kat:'kalimat',cat:'📝 Kalimat & Paragraf',catColor:'#f0ebff',catTxt:'#7c3aed',
+ q:'Frasa "buku baru" termasuk frasa...',
+ choices:['Nominal','Verbal','Adjectival','Adverbial'],ans:'Nominal',
+ explain:'Frasa nominal = frasa yang intinya kata benda (nomina). "Buku" = inti (nomina), "baru" = pewatas.'},
+
+{kat:'kalimat',cat:'📝 Kalimat & Paragraf',catColor:'#f0ebff',catTxt:'#7c3aed',
+ q:'Kalimat "Tolong tutup pintunya!" termasuk kalimat...',
+ choices:['Perintah','Berita','Tanya','Pengandaian'],ans:'Perintah',
+ explain:'Kalimat perintah (imperatif) = kalimat yang isinya memerintah, diakhiri tanda seru (!).'},
+
+{kat:'kalimat',cat:'📝 Kalimat & Paragraf',catColor:'#f0ebff',catTxt:'#7c3aed',
+ q:'Ide pokok paragraf dapat ditemukan dengan cara...',
+ choices:['Menemukan kalimat utama','Membaca judul saja','Menghitung jumlah kalimat','Mencari kata berulang'],ans:'Menemukan kalimat utama',
+ explain:'Ide pokok = gagasan utama yang ada dalam kalimat utama. Cari kalimat yang didukung kalimat lain.'},
+
+{kat:'kalimat',cat:'📝 Kalimat & Paragraf',catColor:'#f0ebff',catTxt:'#7c3aed',
+ q:'Kalimat "Andaikan aku punya sayap, aku akan terbang." adalah kalimat...',
+ choices:['Pengandaian','Perintah','Berita','Tanya'],ans:'Pengandaian',
+ explain:'Kalimat pengandaian = mengandung kondisi hipotetis (andai, seandainya, jika, kalau).'},
+
+{kat:'kalimat',cat:'📝 Kalimat & Paragraf',catColor:'#f0ebff',catTxt:'#7c3aed',
+ q:'Kata "sehingga" menghubungkan klausa yang menyatakan...',
+ choices:['Akibat','Sebab','Tujuan','Pertentangan'],ans:'Akibat',
+ explain:'"Sehingga/maka" = konjungsi akibat. Dia belajar keras sehingga lulus ujian.'},
+
+{kat:'kalimat',cat:'📝 Kalimat & Paragraf',catColor:'#f0ebff',catTxt:'#7c3aed',
+ q:'Kohesi paragraf adalah...',
+ choices:['Kepaduan kalimat-kalimat dalam paragraf','Jumlah kalimat dalam paragraf','Letak kalimat utama','Jenis paragraf'],ans:'Kepaduan kalimat-kalimat dalam paragraf',
+ explain:'Kohesi = keterpaduan bentuk (penggunaan kata ganti, konjungsi, kata ulang) antar kalimat.'},
+
+{kat:'kalimat',cat:'📝 Kalimat & Paragraf',catColor:'#f0ebff',catTxt:'#7c3aed',
+ q:'Pada kalimat "Adik tidur di kamar.", "di kamar" berfungsi sebagai...',
+ choices:['Keterangan tempat','Objek','Predikat','Subjek'],ans:'Keterangan tempat',
+ explain:'"Di kamar" = keterangan tempat (menjelaskan di mana tindakan terjadi).'},
+
+{kat:'kalimat',cat:'📝 Kalimat & Paragraf',catColor:'#f0ebff',catTxt:'#7c3aed',
+ q:'Kalimat efektif adalah kalimat yang...',
+ choices:['Singkat, jelas, dan tepat sasaran','Panjang dan terperinci','Menggunakan banyak kata sifat','Tidak memiliki subjek'],ans:'Singkat, jelas, dan tepat sasaran',
+ explain:'Kalimat efektif = singkat, jelas, dan sesuai kaidah bahasa serta tepat menyampaikan maksud.'},
+
+{kat:'kalimat',cat:'📝 Kalimat & Paragraf',catColor:'#f0ebff',catTxt:'#7c3aed',
+ q:'Kalimat "Para hadirin sekalian" mengandung pemborosan karena...',
+ choices:['Para dan sekalian bermakna sama (jamak)','Subjeknya tidak ada','Predikatnya tidak jelas','Kata "Para" salah'],ans:'Para dan sekalian bermakna sama (jamak)',
+ explain:'"Para" sudah menyatakan jamak, "sekalian" juga jamak. Cukup "Para hadirin" saja.'},
+
+{kat:'kalimat',cat:'📝 Kalimat & Paragraf',catColor:'#f0ebff',catTxt:'#7c3aed',
+ q:'Struktur teks prosedur yang benar adalah...',
+ choices:['Tujuan – langkah-langkah – penutup','Orientasi – komplikasi – resolusi','Tesis – argumen – simpulan','Pernyataan umum – deskripsi'],ans:'Tujuan – langkah-langkah – penutup',
+ explain:'Teks prosedur: tujuan (perkenalan hal yang akan dilakukan) → langkah-langkah → penutup/peringatan.'},
+
+{kat:'kalimat',cat:'📝 Kalimat & Paragraf',catColor:'#f0ebff',catTxt:'#7c3aed',
+ q:'Struktur teks diskusi adalah...',
+ choices:['Isu – argumen pro-kontra – simpulan','Orientasi – komplikasi – koda','Pernyataan – ulasan – koda','Deskripsi – identifikasi – simpulan'],ans:'Isu – argumen pro-kontra – simpulan',
+ explain:'Teks diskusi: isu/masalah → argumen pro → argumen kontra → simpulan/rekomendasi.'},
+
+{kat:'kalimat',cat:'📝 Kalimat & Paragraf',catColor:'#f0ebff',catTxt:'#7c3aed',
+ q:'Kalimat "Diharapkan kehadiran Saudara tepat waktu." adalah contoh kalimat...',
+ choices:['Pasif','Aktif','Tanya','Seru'],ans:'Pasif',
+ explain:'"Diharapkan" = predikat pasif (berawalan di-). Subjeknya tidak disebutkan.'},
+
+{kat:'kalimat',cat:'📝 Kalimat & Paragraf',catColor:'#f0ebff',catTxt:'#7c3aed',
+ q:'Pronomina persona pertama tunggal dalam bahasa Indonesia adalah...',
+ choices:['Saya/Aku','Kamu/Engkau','Dia/Ia','Kami/Kita'],ans:'Saya/Aku',
+ explain:'Pronomina persona 1 tunggal: saya, aku, hamba, daku. Jamak: kami (eksklusif), kita (inklusif).'},
+
+{kat:'kalimat',cat:'📝 Kalimat & Paragraf',catColor:'#f0ebff',catTxt:'#7c3aed',
+ q:'Konjungsi "walaupun" menyatakan hubungan...',
+ choices:['Konsesif/meskipun','Sebab-akibat','Tujuan','Penambahan'],ans:'Konsesif/meskipun',
+ explain:'"Walaupun/meskipun" = konjungsi konsesif, menyatakan hal yang terjadi meski ada kondisi tertentu.'},
+
+{kat:'kalimat',cat:'📝 Kalimat & Paragraf',catColor:'#f0ebff',catTxt:'#7c3aed',
+ q:'Teks yang berisi langkah-langkah mencapai tujuan disebut teks...',
+ choices:['Prosedur','Narasi','Argumentasi','Eksplanasi'],ans:'Prosedur',
+ explain:'Teks prosedur berisi tahapan atau langkah-langkah yang harus dilakukan untuk mencapai suatu tujuan.'},
+
+{kat:'kalimat',cat:'📝 Kalimat & Paragraf',catColor:'#f0ebff',catTxt:'#7c3aed',
+ q:'Kalimat "Siapa yang menulis surat itu?" termasuk kalimat...',
+ choices:['Tanya','Perintah','Berita','Seru'],ans:'Tanya',
+ explain:'Kalimat tanya (interogatif) = kalimat yang isinya menanyakan sesuatu, diakhiri tanda tanya (?).'},
+
+{kat:'kalimat',cat:'📝 Kalimat & Paragraf',catColor:'#f0ebff',catTxt:'#7c3aed',
+ q:'Kalimat "Anak itu tidak hanya pandai, tetapi juga rajin." adalah kalimat...',
+ choices:['Majemuk setara','Tunggal','Majemuk bertingkat','Majemuk campuran'],ans:'Majemuk setara',
+ explain:'Majemuk setara dengan konjungsi korelatif "tidak hanya... tetapi juga..." = menghubungkan dua klausa setara.'},
+
+{kat:'kalimat',cat:'📝 Kalimat & Paragraf',catColor:'#f0ebff',catTxt:'#7c3aed',
+ q:'Fungsi kalimat topik dalam paragraf adalah...',
+ choices:['Menyatakan ide pokok paragraf','Memberikan contoh','Membuat kesimpulan','Menyebutkan bukti'],ans:'Menyatakan ide pokok paragraf',
+ explain:'Kalimat topik = kalimat utama yang menyatakan ide pokok yang akan dikembangkan dalam paragraf.'},
+
+{kat:'kalimat',cat:'📝 Kalimat & Paragraf',catColor:'#f0ebff',catTxt:'#7c3aed',
+ q:'Kalimat majemuk yang terdiri dari dua klausa atau lebih yang kedudukannya setara disebut...',
+ choices:['Majemuk setara','Majemuk bertingkat','Majemuk campuran','Kalimat tunggal'],ans:'Majemuk setara',
+ explain:'Majemuk setara: klausa-klausanya memiliki kedudukan yang sama, dihubungkan konjungsi koordinatif.'},
+
+{kat:'kalimat',cat:'📝 Kalimat & Paragraf',catColor:'#f0ebff',catTxt:'#7c3aed',
+ q:'Kata "padahal" dalam kalimat menyatakan...',
+ choices:['Pertentangan dengan kenyataan','Akibat yang terjadi','Tujuan yang dicapai','Sebab yang mendasari'],ans:'Pertentangan dengan kenyataan',
+ explain:'"Padahal" = konjungsi yang menyatakan pertentangan antara yang diharapkan dengan kenyataan.'},
+
+{kat:'kalimat',cat:'📝 Kalimat & Paragraf',catColor:'#f0ebff',catTxt:'#7c3aed',
+ q:'Teks eksplanasi berisi...',
+ choices:['Penjelasan proses terjadinya fenomena','Cerita fiksi','Ajakan bertindak','Deskripsi tokoh'],ans:'Penjelasan proses terjadinya fenomena',
+ explain:'Teks eksplanasi menjelaskan proses terbentuknya atau terjadinya suatu fenomena alam atau sosial.'},
+
+{kat:'kalimat',cat:'📝 Kalimat & Paragraf',catColor:'#f0ebff',catTxt:'#7c3aed',
+ q:'Kalimat "Ayo kita pergi!" termasuk kalimat...',
+ choices:['Ajakan','Perintah','Larangan','Pengandaian'],ans:'Ajakan',
+ explain:'Kalimat ajakan menggunakan kata "ayo, mari, yuk" yang mengajak orang lain melakukan sesuatu bersama.'},
+
+{kat:'kalimat',cat:'📝 Kalimat & Paragraf',catColor:'#f0ebff',catTxt:'#7c3aed',
+ q:'"Jangan bermain di sini!" termasuk kalimat...',
+ choices:['Larangan','Ajakan','Permohonan','Berita'],ans:'Larangan',
+ explain:'Kalimat larangan menggunakan kata "jangan" untuk mencegah seseorang melakukan sesuatu.'},
+
+{kat:'kalimat',cat:'📝 Kalimat & Paragraf',catColor:'#f0ebff',catTxt:'#7c3aed',
+ q:'Konjungsi temporal "kemudian" menyatakan...',
+ choices:['Urutan waktu','Sebab','Akibat','Pertentangan'],ans:'Urutan waktu',
+ explain:'"Kemudian, lalu, setelah itu, selanjutnya" = konjungsi temporal yang menyatakan urutan waktu kejadian.'},
+
+{kat:'kalimat',cat:'📝 Kalimat & Paragraf',catColor:'#f0ebff',catTxt:'#7c3aed',
+ q:'Kalimat yang subjeknya melakukan pekerjaan disebut kalimat...',
+ choices:['Aktif','Pasif','Majemuk','Tunggal'],ans:'Aktif',
+ explain:'Kalimat aktif: subjek melakukan pekerjaan, predikat berawalan me-. "Ani membaca buku."'},
+
+{kat:'kalimat',cat:'📝 Kalimat & Paragraf',catColor:'#f0ebff',catTxt:'#7c3aed',
+ q:'Kalimat "Dia pergi, saya tidak tahu ke mana." adalah kalimat...',
+ choices:['Majemuk bertingkat','Majemuk setara','Tunggal','Majemuk rapatan'],ans:'Majemuk bertingkat',
+ explain:'"Saya tidak tahu ke mana" = anak kalimat yang bergantung pada "dia pergi" = induk kalimat.'},
+
+{kat:'kalimat',cat:'📝 Kalimat & Paragraf',catColor:'#f0ebff',catTxt:'#7c3aed',
+ q:'Teks persuasi bertujuan untuk...',
+ choices:['Memengaruhi pembaca agar melakukan sesuatu','Menjelaskan proses','Menceritakan peristiwa','Menggambarkan objek'],ans:'Memengaruhi pembaca agar melakukan sesuatu',
+ explain:'Teks persuasi = teks yang bertujuan membujuk atau memengaruhi pembaca untuk melakukan sesuatu.'},
+
+{kat:'kalimat',cat:'📝 Kalimat & Paragraf',catColor:'#f0ebff',catTxt:'#7c3aed',
+ q:'Kata "bahwa" dalam kalimat berfungsi sebagai...',
+ choices:['Konjungsi penghubung klausa nominal','Kata tanya','Kata seru','Kata ganti'],ans:'Konjungsi penghubung klausa nominal',
+ explain:'"Bahwa" = konjungsi yang menghubungkan klausa nominal. Contoh: Saya tahu bahwa dia pandai.'},
+
+// ══════════════════════════════════════
+// SASTRA & PUISI (50 soal)
+// ══════════════════════════════════════
+{kat:'sastra',cat:'🎭 Sastra & Puisi',catColor:'#fff3d4',catTxt:'#c8952a',
+ q:'Puisi lama bersajak a-b-a-b dengan sampiran di dua baris pertama adalah...',
+ choices:['Pantun','Syair','Gurindam','Mantra'],ans:'Pantun',
+ explain:'Pantun: 4 baris, sajak a-b-a-b, baris 1-2 sampiran, baris 3-4 isi.'},
+
+{kat:'sastra',cat:'🎭 Sastra & Puisi',catColor:'#fff3d4',catTxt:'#c8952a',
+ q:'Majas yang memberi sifat manusia pada benda mati disebut...',
+ choices:['Personifikasi','Metafora','Hiperbola','Simile'],ans:'Personifikasi',
+ explain:'Personifikasi = memberi sifat manusia pada benda mati. Contoh: "Angin berbisik lembut."'},
+
+{kat:'sastra',cat:'🎭 Sastra & Puisi',catColor:'#fff3d4',catTxt:'#c8952a',
+ q:'Majas perbandingan menggunakan kata "seperti" atau "bagai" disebut...',
+ choices:['Simile','Metafora','Personifikasi','Hiperbola'],ans:'Simile',
+ explain:'Simile/perumpamaan: perbandingan dengan kata penghubung. Contoh: "Wajahnya bagai bulan purnama."'},
+
+{kat:'sastra',cat:'🎭 Sastra & Puisi',catColor:'#fff3d4',catTxt:'#c8952a',
+ q:'Tokoh utama yang bersifat baik dalam cerita disebut...',
+ choices:['Protagonis','Antagonis','Tritagonis','Figuran'],ans:'Protagonis',
+ explain:'Protagonis = tokoh utama yang baik. Antagonis = tokoh penentang/jahat. Tritagonis = penengah.'},
+
+{kat:'sastra',cat:'🎭 Sastra & Puisi',catColor:'#fff3d4',catTxt:'#c8952a',
+ q:'Unsur intrinsik cerita yang berhubungan dengan pesan moral adalah...',
+ choices:['Amanat','Alur','Latar','Tokoh'],ans:'Amanat',
+ explain:'Amanat = pesan moral yang ingin disampaikan pengarang melalui cerita.'},
+
+{kat:'sastra',cat:'🎭 Sastra & Puisi',catColor:'#fff3d4',catTxt:'#c8952a',
+ q:'Bagian akhir cerita yang berisi pesan atau penyelesaian konflik disebut...',
+ choices:['Resolusi','Komplikasi','Orientasi','Eksposisi'],ans:'Resolusi',
+ explain:'Resolusi = tahap penyelesaian konflik dalam cerita. Setelah resolusi ada koda (penutup).'},
+
+{kat:'sastra',cat:'🎭 Sastra & Puisi',catColor:'#fff3d4',catTxt:'#c8952a',
+ q:'Syair adalah puisi lama yang ciri-cirinya...',
+ choices:['4 baris, sajak a-a-a-a, semua isi','4 baris, sajak a-b-a-b, ada sampiran','2 baris, hubungan sebab-akibat','Bebas, tidak terikat'],ans:'4 baris, sajak a-a-a-a, semua isi',
+ explain:'Syair: 4 baris, sajak a-a-a-a, semua baris = isi (tidak ada sampiran seperti pantun).'},
+
+{kat:'sastra',cat:'🎭 Sastra & Puisi',catColor:'#fff3d4',catTxt:'#c8952a',
+ q:'Gurindam adalah puisi lama yang terdiri dari...',
+ choices:['2 baris, berhubungan sebab-akibat','4 baris, sajak a-b-a-b','4 baris, sajak a-a-a-a','8 baris bebas'],ans:'2 baris, berhubungan sebab-akibat',
+ explain:'Gurindam: 2 baris yang berhubungan sebab-akibat. Karya terkenal: Gurindam Dua Belas oleh Raja Ali Haji.'},
+
+{kat:'sastra',cat:'🎭 Sastra & Puisi',catColor:'#fff3d4',catTxt:'#c8952a',
+ q:'Majas yang mengungkapkan sesuatu berlebihan disebut...',
+ choices:['Hiperbola','Simile','Metafora','Ironi'],ans:'Hiperbola',
+ explain:'Hiperbola = majas berlebihan. Contoh: "Suaranya menggelegar membelah langit."'},
+
+{kat:'sastra',cat:'🎭 Sastra & Puisi',catColor:'#fff3d4',catTxt:'#c8952a',
+ q:'Latar tempat dalam cerpen adalah...',
+ choices:['Di mana peristiwa terjadi','Kapan peristiwa terjadi','Bagaimana suasana cerita','Siapa tokohnya'],ans:'Di mana peristiwa terjadi',
+ explain:'Latar = setting cerita, meliputi latar tempat (di mana), waktu (kapan), suasana (bagaimana).'},
+
+{kat:'sastra',cat:'🎭 Sastra & Puisi',catColor:'#fff3d4',catTxt:'#c8952a',
+ q:'Alur maju dalam cerita berarti cerita...',
+ choices:['Mengalir dari masa lalu ke masa depan','Mengalir dari masa depan ke masa lalu','Berpindah-pindah waktu','Tidak memiliki urutan'],ans:'Mengalir dari masa lalu ke masa depan',
+ explain:'Alur maju (kronologis) = cerita berurutan dari awal ke akhir. Alur mundur (flashback) = dari masa kini ke masa lalu.'},
+
+{kat:'sastra',cat:'🎭 Sastra & Puisi',catColor:'#fff3d4',catTxt:'#c8952a',
+ q:'Peribahasa "ada udang di balik batu" berarti...',
+ choices:['Ada maksud tersembunyi','Selalu ada jalan','Harus bekerja keras','Bersabar dalam kesulitan'],ans:'Ada maksud tersembunyi',
+ explain:'"Ada udang di balik batu" = ada niat/maksud tersembunyi di balik perbuatan yang kelihatan baik.'},
+
+{kat:'sastra',cat:'🎭 Sastra & Puisi',catColor:'#fff3d4',catTxt:'#c8952a',
+ q:'Majas metafora adalah...',
+ choices:['Perbandingan langsung tanpa kata penghubung','Perbandingan dengan kata "seperti"','Memberi sifat manusia pada benda','Pengungkapan berlebihan'],ans:'Perbandingan langsung tanpa kata penghubung',
+ explain:'Metafora = perbandingan tanpa kata penghubung. Contoh: "Dia adalah bintang keluarga." (bukan "seperti bintang")'},
+
+{kat:'sastra',cat:'🎭 Sastra & Puisi',catColor:'#fff3d4',catTxt:'#c8952a',
+ q:'Sudut pandang orang pertama dalam cerita menggunakan kata...',
+ choices:['Aku/saya','Dia/ia','Mereka','Kamu'],ans:'Aku/saya',
+ explain:'Sudut pandang orang pertama: menggunakan kata "aku/saya". Pengarang = tokoh dalam cerita.'},
+
+{kat:'sastra',cat:'🎭 Sastra & Puisi',catColor:'#fff3d4',catTxt:'#c8952a',
+ q:'Puisi yang tidak terikat rima dan irama disebut...',
+ choices:['Puisi bebas','Soneta','Pantun','Gurindam'],ans:'Puisi bebas',
+ explain:'Puisi bebas (modern) tidak terikat aturan baris, rima, dan irama seperti puisi lama.'},
+
+{kat:'sastra',cat:'🎭 Sastra & Puisi',catColor:'#fff3d4',catTxt:'#c8952a',
+ q:'Klimaks dalam alur cerita adalah...',
+ choices:['Puncak ketegangan konflik','Awal perkenalan tokoh','Penyelesaian masalah','Akhir cerita'],ans:'Puncak ketegangan konflik',
+ explain:'Klimaks = titik tertinggi ketegangan dalam cerita, di mana konflik mencapai puncaknya.'},
+
+{kat:'sastra',cat:'🎭 Sastra & Puisi',catColor:'#fff3d4',catTxt:'#c8952a',
+ q:'Majas ironi adalah...',
+ choices:['Sindiran dengan menyebut kebalikannya','Perbandingan dengan kata penghubung','Pengungkapan berlebihan','Pemberian sifat manusia'],ans:'Sindiran dengan menyebut kebalikannya',
+ explain:'Ironi = sindiran yang menggunakan kata-kata yang bermakna kebalikan dari yang dimaksud. Contoh: "Bagus sekali nilaimu, sampai merah semua."'},
+
+{kat:'sastra',cat:'🎭 Sastra & Puisi',catColor:'#fff3d4',catTxt:'#c8952a',
+ q:'Novel berbeda dari cerpen karena...',
+ choices:['Lebih panjang dan kompleks','Lebih pendek dan sederhana','Tidak memiliki tokoh','Tidak memiliki alur'],ans:'Lebih panjang dan kompleks',
+ explain:'Novel lebih panjang dari cerpen, memiliki lebih banyak tokoh, alur yang kompleks, dan tema yang lebih luas.'},
+
+{kat:'sastra',cat:'🎭 Sastra & Puisi',catColor:'#fff3d4',catTxt:'#c8952a',
+ q:'Majas litotes adalah...',
+ choices:['Merendahkan diri untuk kesopanan','Mengungkapkan berlebihan','Membandingkan dua hal','Menyindir secara halus'],ans:'Merendahkan diri untuk kesopanan',
+ explain:'Litotes = pernyataan yang merendahkan diri sendiri. Contoh: "Silakan mampir ke gubuk saya." (padahal rumah mewah)'},
+
+{kat:'sastra',cat:'🎭 Sastra & Puisi',catColor:'#fff3d4',catTxt:'#c8952a',
+ q:'Tokoh antagonis dalam cerita berperan sebagai...',
+ choices:['Penentang/penghalang tokoh utama','Pendukung tokoh utama','Penengah konflik','Pembantu cerita'],ans:'Penentang/penghalang tokoh utama',
+ explain:'Antagonis = tokoh yang menentang atau menghalangi tokoh protagonis (utama) mencapai tujuannya.'},
+
+{kat:'sastra',cat:'🎭 Sastra & Puisi',catColor:'#fff3d4',catTxt:'#c8952a',
+ q:'Alegori adalah majas yang...',
+ choices:['Mengisahkan sesuatu dengan makna tersirat','Membandingkan dua hal langsung','Berlebihan dalam mengungkapkan','Menyebut kebalikannya'],ans:'Mengisahkan sesuatu dengan makna tersirat',
+ explain:'Alegori = kiasan yang menceritakan sesuatu untuk menyampaikan makna lain yang lebih dalam.'},
+
+{kat:'sastra',cat:'🎭 Sastra & Puisi',catColor:'#fff3d4',catTxt:'#c8952a',
+ q:'Watak tokoh dapat diketahui melalui...',
+ choices:['Dialog, tindakan, dan deskripsi pengarang','Judul cerita saja','Nama tokoh','Latar tempat'],ans:'Dialog, tindakan, dan deskripsi pengarang',
+ explain:'Watak tokoh disampaikan melalui: dialog (ucapan), tindakan (perbuatan), dan deskripsi langsung pengarang.'},
+
+{kat:'sastra',cat:'🎭 Sastra & Puisi',catColor:'#fff3d4',catTxt:'#c8952a',
+ q:'Karya sastra yang menceritakan kehidupan sehari-hari secara fiksi pendek disebut...',
+ choices:['Cerpen','Novel','Puisi','Drama'],ans:'Cerpen',
+ explain:'Cerpen (cerita pendek) = karangan prosa fiksi yang pendek, biasanya bisa dibaca sekali duduk.'},
+
+{kat:'sastra',cat:'🎭 Sastra & Puisi',catColor:'#fff3d4',catTxt:'#c8952a',
+ q:'Majas anafora adalah...',
+ choices:['Pengulangan kata di awal kalimat/baris','Pengulangan kata di akhir','Perbandingan langsung','Sindiran halus'],ans:'Pengulangan kata di awal kalimat/baris',
+ explain:'Anafora = pengulangan kata/frase di awal beberapa baris/kalimat berturut-turut. Digunakan dalam puisi untuk penekanan.'},
+
+{kat:'sastra',cat:'🎭 Sastra & Puisi',catColor:'#fff3d4',catTxt:'#c8952a',
+ q:'Peribahasa "Bagai air di daun talas" berarti...',
+ choices:['Tidak berpendirian tetap','Sangat setia','Berani menghadapi rintangan','Hemat dan cermat'],ans:'Tidak berpendirian tetap',
+ explain:'"Bagai air di daun talas" = tidak berpendirian, mudah dipengaruhi, tidak punya prinsip.'},
+
+{kat:'sastra',cat:'🎭 Sastra & Puisi',catColor:'#fff3d4',catTxt:'#c8952a',
+ q:'Ciri khas teks drama dibandingkan karya sastra lain adalah...',
+ choices:['Ditulis dalam bentuk dialog','Ditulis dalam bentuk paragraf','Ditulis dalam bentuk bait','Ditulis dalam bentuk puisi'],ans:'Ditulis dalam bentuk dialog',
+ explain:'Drama = karya sastra yang ditulis dalam bentuk dialog/percakapan dan dimaksudkan untuk dipentaskan.'},
+
+{kat:'sastra',cat:'🎭 Sastra & Puisi',catColor:'#fff3d4',catTxt:'#c8952a',
+ q:'Tema dalam karya sastra adalah...',
+ choices:['Ide pokok/gagasan sentral cerita','Urutan kejadian','Watak tokoh','Latar cerita'],ans:'Ide pokok/gagasan sentral cerita',
+ explain:'Tema = ide sentral, pokok pikiran yang mendasari seluruh cerita dan ingin disampaikan pengarang.'},
+
+{kat:'sastra',cat:'🎭 Sastra & Puisi',catColor:'#fff3d4',catTxt:'#c8952a',
+ q:'Peribahasa "Tak ada gading yang tak retak" berarti...',
+ choices:['Tidak ada yang sempurna','Semua bisa diperbaiki','Kegagalan itu wajar','Setiap orang berbeda'],ans:'Tidak ada yang sempurna',
+ explain:'"Tak ada gading yang tak retak" = tidak ada manusia atau hal yang sempurna di dunia ini.'},
+
+{kat:'sastra',cat:'🎭 Sastra & Puisi',catColor:'#fff3d4',catTxt:'#c8952a',
+ q:'Majas eufemisme contohnya adalah...',
+ choices:['Berpulang (untuk meninggal)','Hancur lebur','Seperti badai','Langit tersenyum'],ans:'Berpulang (untuk meninggal)',
+ explain:'Eufemisme = ungkapan halus pengganti kata yang dianggap kasar. "Berpulang" lebih halus dari "mati".'},
+
+{kat:'sastra',cat:'🎭 Sastra & Puisi',catColor:'#fff3d4',catTxt:'#c8952a',
+ q:'Konflik internal dalam cerita adalah konflik...',
+ choices:['Di dalam batin/pikiran tokoh','Antara dua tokoh','Antara tokoh dan alam','Antara kelompok'],ans:'Di dalam batin/pikiran tokoh',
+ explain:'Konflik internal = konflik dalam diri tokoh sendiri (batin, pikiran, perasaan). Contoh: dilema memilih.'},
+
+{kat:'sastra',cat:'🎭 Sastra & Puisi',catColor:'#fff3d4',catTxt:'#c8952a',
+ q:'Koda dalam teks narasi berisi...',
+ choices:['Pesan/simpulan dari cerita','Awal pengenalan tokoh','Puncak konflik','Penyelesaian konflik'],ans:'Pesan/simpulan dari cerita',
+ explain:'Koda = bagian penutup teks narasi yang berisi simpulan atau pesan moral dari cerita.'},
+
+{kat:'sastra',cat:'🎭 Sastra & Puisi',catColor:'#fff3d4',catTxt:'#c8952a',
+ q:'Peribahasa "Rajin pangkal pandai" berarti...',
+ choices:['Ketekunan menghasilkan kepandaian','Pandai tanpa belajar','Malas tapi berhasil','Belajar tidak perlu tekun'],ans:'Ketekunan menghasilkan kepandaian',
+ explain:'"Rajin pangkal pandai" = dengan rajin belajar, seseorang akan menjadi pandai.'},
+
+{kat:'sastra',cat:'🎭 Sastra & Puisi',catColor:'#fff3d4',catTxt:'#c8952a',
+ q:'Soneta adalah puisi yang terdiri dari...',
+ choices:['14 baris','8 baris','4 baris','Bebas'],ans:'14 baris',
+ explain:'Soneta = puisi yang terdiri dari 14 baris, berasal dari Italia, terbagi dalam dua kuatrin dan dua tersina.'},
+
+{kat:'sastra',cat:'🎭 Sastra & Puisi',catColor:'#fff3d4',catTxt:'#c8952a',
+ q:'Majas repetisi adalah...',
+ choices:['Pengulangan kata/frasa untuk penekanan','Perbandingan dua hal','Sindiran halus','Pengungkapan berlebihan'],ans:'Pengulangan kata/frasa untuk penekanan',
+ explain:'Repetisi = pengulangan kata, kelompok kata, atau kalimat yang dianggap penting untuk penekanan.'},
+
+{kat:'sastra',cat:'🎭 Sastra & Puisi',catColor:'#fff3d4',catTxt:'#c8952a',
+ q:'Unsur ekstrinsik karya sastra adalah...',
+ choices:['Unsur dari luar yang memengaruhi karya','Unsur dalam karya sastra itu sendiri','Unsur cerita dan alur','Unsur bahasa dan gaya'],ans:'Unsur dari luar yang memengaruhi karya',
+ explain:'Ekstrinsik = latar belakang pengarang, kondisi sosial, budaya, dan sejarah saat karya diciptakan.'},
+
+{kat:'sastra',cat:'🎭 Sastra & Puisi',catColor:'#fff3d4',catTxt:'#c8952a',
+ q:'Peribahasa "Seperti katak dalam tempurung" berarti...',
+ choices:['Berpandangan sempit','Sangat pintar','Berani dan percaya diri','Suka menolong'],ans:'Berpandangan sempit',
+ explain:'"Katak dalam tempurung" = seseorang yang berpandangan sempit karena tidak mau keluar dari lingkungannya.'},
+
+{kat:'sastra',cat:'🎭 Sastra & Puisi',catColor:'#fff3d4',catTxt:'#c8952a',
+ q:'Tokoh dalam cerpen yang tidak berubah sifatnya disebut tokoh...',
+ choices:['Datar (flat character)','Bulat (round character)','Protagonis','Antagonis'],ans:'Datar (flat character)',
+ explain:'Tokoh datar = tokoh yang sifat/karakternya tidak berkembang sepanjang cerita. Berbeda dengan tokoh bulat.'},
+
+{kat:'sastra',cat:'🎭 Sastra & Puisi',catColor:'#fff3d4',catTxt:'#c8952a',
+ q:'Majas aliterasi adalah...',
+ choices:['Pengulangan bunyi konsonan di awal kata','Pengulangan bunyi vokal','Perbandingan langsung','Sindiran berlebihan'],ans:'Pengulangan bunyi konsonan di awal kata',
+ explain:'Aliterasi = pengulangan bunyi konsonan pada awal kata-kata yang berurutan. Digunakan dalam puisi.'},
+
+{kat:'sastra',cat:'🎭 Sastra & Puisi',catColor:'#fff3d4',catTxt:'#c8952a',
+ q:'Tahapan alur sebelum klimaks disebut...',
+ choices:['Rising action (penanjakan)','Falling action (penurunan)','Eksposisi','Resolusi'],ans:'Rising action (penanjakan)',
+ explain:'Alur: eksposisi → rising action (penanjakan) → klimaks → falling action (penurunan) → resolusi.'},
+
+// ══════════════════════════════════════
+// PERIBAHASA (40 soal)
+// ══════════════════════════════════════
+{kat:'peribahasa',cat:'🌿 Peribahasa',catColor:'#e8f8f0',catTxt:'#1a6b40',
+ q:'"Air susu dibalas air tuba" berarti...',
+ choices:['Kebaikan dibalas kejahatan','Kejahatan dibalas kebaikan','Kebaikan dibalas kebaikan','Kejahatan dibalas kejahatan'],ans:'Kebaikan dibalas kejahatan',
+ explain:'"Air susu dibalas air tuba" = kebaikan yang diberikan dibalas dengan kejahatan/pengkhianatan.'},
+
+{kat:'peribahasa',cat:'🌿 Peribahasa',catColor:'#e8f8f0',catTxt:'#1a6b40',
+ q:'"Buah jatuh tidak jauh dari pohonnya" berarti...',
+ choices:['Anak memiliki sifat seperti orang tuanya','Buah selalu jatuh ke bawah','Orang tua selalu salah','Anak lebih pintar dari orang tua'],ans:'Anak memiliki sifat seperti orang tuanya',
+ explain:'"Buah jatuh tidak jauh dari pohonnya" = sifat atau perilaku anak biasanya mirip dengan orang tuanya.'},
+
+{kat:'peribahasa',cat:'🌿 Peribahasa',catColor:'#e8f8f0',catTxt:'#1a6b40',
+ q:'"Bersatu kita teguh, bercerai kita runtuh" berarti...',
+ choices:['Persatuan itu kuat, perpecahan itu lemah','Persatuan itu lemah','Perpecahan itu baik','Sendiri lebih kuat'],ans:'Persatuan itu kuat, perpecahan itu lemah',
+ explain:'Persatuan dan kebersamaan membuat kita kuat. Perpecahan membuat kita mudah dikalahkan.'},
+
+{kat:'peribahasa',cat:'🌿 Peribahasa',catColor:'#e8f8f0',catTxt:'#1a6b40',
+ q:'"Sambil menyelam minum air" berarti...',
+ choices:['Mengerjakan dua hal sekaligus','Tidak fokus bekerja','Sia-sia bekerja keras','Malas bekerja'],ans:'Mengerjakan dua hal sekaligus',
+ explain:'"Sambil menyelam minum air" = melakukan dua pekerjaan sekaligus dalam satu waktu.'},
+
+{kat:'peribahasa',cat:'🌿 Peribahasa',catColor:'#e8f8f0',catTxt:'#1a6b40',
+ q:'"Tong kosong nyaring bunyinya" berarti...',
+ choices:['Orang yang banyak bicara tapi sedikit ilmu','Orang yang diam paling pintar','Bunyi selalu dari yang kosong','Kekosongan itu nyaring'],ans:'Orang yang banyak bicara tapi sedikit ilmu',
+ explain:'"Tong kosong nyaring bunyinya" = orang yang banyak berbicara biasanya sedikit ilmunya.'},
+
+{kat:'peribahasa',cat:'🌿 Peribahasa',catColor:'#e8f8f0',catTxt:'#1a6b40',
+ q:'"Di mana ada gula di sana ada semut" berarti...',
+ choices:['Di mana ada keuntungan, orang berdatangan','Semut selalu mencari gula','Di mana ada orang baik','Makanan menarik banyak hewan'],ans:'Di mana ada keuntungan, orang berdatangan',
+ explain:'Di tempat ada keuntungan atau kekayaan, banyak orang berdatangan mencari keuntungan.'},
+
+{kat:'peribahasa',cat:'🌿 Peribahasa',catColor:'#e8f8f0',catTxt:'#1a6b40',
+ q:'"Habis manis sepah dibuang" berarti...',
+ choices:['Setelah tidak berguna, ditinggalkan','Membuang yang sudah tidak manis','Hemat dalam menggunakan sesuatu','Rajin membuang sampah'],ans:'Setelah tidak berguna, ditinggalkan',
+ explain:'"Habis manis sepah dibuang" = seseorang dimanfaatkan selagi berguna, lalu ditinggalkan saat tidak lagi bermanfaat.'},
+
+{kat:'peribahasa',cat:'🌿 Peribahasa',catColor:'#e8f8f0',catTxt:'#1a6b40',
+ q:'"Sedia payung sebelum hujan" berarti...',
+ choices:['Bersiap sebelum masalah datang','Selalu membawa payung','Tidak perlu khawatir tentang masa depan','Menunggu hujan dulu baru bertindak'],ans:'Bersiap sebelum masalah datang',
+ explain:'Bersiap-siap sebelum menghadapi kesulitan; tidak menunggu masalah datang baru mencari solusi.'},
+
+{kat:'peribahasa',cat:'🌿 Peribahasa',catColor:'#e8f8f0',catTxt:'#1a6b40',
+ q:'"Lebih baik mati berkalang tanah daripada hidup bercermin bangkai" berarti...',
+ choices:['Lebih baik mati terhormat daripada hidup hina','Kematian itu indah','Bangkai itu menakutkan','Kehormatan tidak penting'],ans:'Lebih baik mati terhormat daripada hidup hina',
+ explain:'Lebih baik mati dengan terhormat daripada hidup menanggung malu dan kenistaan.'},
+
+{kat:'peribahasa',cat:'🌿 Peribahasa',catColor:'#e8f8f0',catTxt:'#1a6b40',
+ q:'"Nasi sudah menjadi bubur" berarti...',
+ choices:['Sesuatu yang sudah terlambat untuk diubah','Masakan yang enak','Berhasil melakukan sesuatu','Tidak bisa memasak'],ans:'Sesuatu yang sudah terlambat untuk diubah',
+ explain:'"Nasi sudah menjadi bubur" = suatu kesalahan atau keadaan yang sudah terjadi dan tidak bisa diubah lagi.'},
+
+{kat:'peribahasa',cat:'🌿 Peribahasa',catColor:'#e8f8f0',catTxt:'#1a6b40',
+ q:'"Bagai pungguk merindukan bulan" berarti...',
+ choices:['Merindukan sesuatu yang mustahil dicapai','Sangat semangat meraih impian','Berhasil mencapai cita-cita','Pantang menyerah'],ans:'Merindukan sesuatu yang mustahil dicapai',
+ explain:'"Pungguk merindukan bulan" = merindukan atau menginginkan sesuatu yang tidak mungkin tercapai.'},
+
+{kat:'peribahasa',cat:'🌿 Peribahasa',catColor:'#e8f8f0',catTxt:'#1a6b40',
+ q:'"Jauh di mata dekat di hati" berarti...',
+ choices:['Meskipun berjauhan, tetap saling menyayangi','Orang yang jauh tidak dikenal','Mendekatkan yang jauh','Tidak perlu bertemu'],ans:'Meskipun berjauhan, tetap saling menyayangi',
+ explain:'Meskipun secara fisik berjauhan, tetapi perasaan kasih sayang tetap dekat di hati.'},
+
+{kat:'peribahasa',cat:'🌿 Peribahasa',catColor:'#e8f8f0',catTxt:'#1a6b40',
+ q:'"Bagaikan kapal kehilangan kemudi" berarti...',
+ choices:['Tidak memiliki arah tujuan','Berlayar dengan lancar','Memiliki pemimpin yang baik','Kapal yang hancur'],ans:'Tidak memiliki arah tujuan',
+ explain:'Seseorang atau organisasi yang tidak memiliki arah, tujuan, atau pemimpin yang jelas.'},
+
+{kat:'peribahasa',cat:'🌿 Peribahasa',catColor:'#e8f8f0',catTxt:'#1a6b40',
+ q:'"Sekali merengkuh dayung dua tiga pulau terlampaui" berarti...',
+ choices:['Sekali bekerja, beberapa tujuan tercapai','Mendayung dengan kuat','Perjalanan jauh yang melelahkan','Bekerja sendiri lebih efisien'],ans:'Sekali bekerja, beberapa tujuan tercapai',
+ explain:'Dengan satu usaha atau tindakan, beberapa tujuan bisa sekaligus tercapai. Mirip "sambil menyelam minum air".'},
+
+{kat:'peribahasa',cat:'🌿 Peribahasa',catColor:'#e8f8f0',catTxt:'#1a6b40',
+ q:'"Panas-panas tahi ayam" berarti...',
+ choices:['Semangat sesaat yang cepat padam','Kemarahan yang dahsyat','Cuaca yang sangat panas','Rajin bekerja'],ans:'Semangat sesaat yang cepat padam',
+ explain:'"Panas-panas tahi ayam" = semangat yang cepat muncul namun juga cepat padam/habis.'},
+
+{kat:'peribahasa',cat:'🌿 Peribahasa',catColor:'#e8f8f0',catTxt:'#1a6b40',
+ q:'"Berakit-rakit ke hulu, berenang-renang ke tepian" berarti...',
+ choices:['Berani bersusah payah dulu untuk menikmati hasilnya','Berenang di sungai itu mudah','Kerja keras itu tidak perlu','Tidak usah bersusah payah'],ans:'Berani bersusah payah dulu untuk menikmati hasilnya',
+ explain:'Bersakit-sakit dahulu, bersenang-senang kemudian. Mau bersusah payah dulu agar bisa menikmati hasilnya.'},
+
+{kat:'peribahasa',cat:'🌿 Peribahasa',catColor:'#e8f8f0',catTxt:'#1a6b40',
+ q:'"Masuk kandang kambing mengembik, masuk kandang harimau mengaum" berarti...',
+ choices:['Menyesuaikan diri dengan lingkungan','Selalu ikut-ikutan','Menjadi penakut','Berubah-ubah pendirian'],ans:'Menyesuaikan diri dengan lingkungan',
+ explain:'Pandai menyesuaikan diri dengan situasi dan lingkungan yang berbeda-beda.'},
+
+{kat:'peribahasa',cat:'🌿 Peribahasa',catColor:'#e8f8f0',catTxt:'#1a6b40',
+ q:'"Gajah di pelupuk mata tidak kelihatan, kuman di seberang lautan kelihatan" berarti...',
+ choices:['Kesalahan sendiri tidak tampak, kesalahan orang lain mudah dilihat','Gajah lebih besar dari kuman','Kebaikan selalu terlihat','Kejahatan mudah ditemukan'],ans:'Kesalahan sendiri tidak tampak, kesalahan orang lain mudah dilihat',
+ explain:'Orang yang suka mengomentari kesalahan orang lain tetapi tidak sadar akan kesalahan dirinya sendiri.'},
+
+{kat:'peribahasa',cat:'🌿 Peribahasa',catColor:'#e8f8f0',catTxt:'#1a6b40',
+ q:'"Seperti telur di ujung tanduk" berarti...',
+ choices:['Dalam keadaan yang sangat berbahaya','Dalam keadaan yang sangat aman','Mendapatkan keberuntungan','Mencapai cita-cita'],ans:'Dalam keadaan yang sangat berbahaya',
+ explain:'"Telur di ujung tanduk" = berada dalam situasi yang sangat genting dan berbahaya.'},
+
+{kat:'peribahasa',cat:'🌿 Peribahasa',catColor:'#e8f8f0',catTxt:'#1a6b40',
+ q:'"Kepalang basah" berarti...',
+ choices:['Karena sudah terlanjur, lebih baik diteruskan','Tidak berani melanjutkan','Berhenti di tengah jalan','Lebih baik mundur'],ans:'Karena sudah terlanjur, lebih baik diteruskan',
+ explain:'"Kepalang basah" = karena sudah terlanjur dilakukan, lebih baik diteruskan sampai selesai.'},
+
+{kat:'peribahasa',cat:'🌿 Peribahasa',catColor:'#e8f8f0',catTxt:'#1a6b40',
+ q:'"Bagai mencari jarum dalam jerami" berarti...',
+ choices:['Sangat sulit dicari','Sangat mudah dicari','Cepat ditemukan','Tidak perlu dicari'],ans:'Sangat sulit dicari',
+ explain:'"Mencari jarum dalam jerami" = mencari sesuatu yang sangat sulit ditemukan.'},
+
+{kat:'peribahasa',cat:'🌿 Peribahasa',catColor:'#e8f8f0',catTxt:'#1a6b40',
+ q:'"Lempar batu sembunyi tangan" berarti...',
+ choices:['Berbuat jahat tapi pura-pura tidak tahu','Bermain batu dengan sembunyi-sembunyi','Berani bertanggung jawab','Jujur dalam bertindak'],ans:'Berbuat jahat tapi pura-pura tidak tahu',
+ explain:'"Lempar batu sembunyi tangan" = melakukan perbuatan buruk tetapi tidak mau mengakui atau bertanggung jawab.'},
+
+{kat:'peribahasa',cat:'🌿 Peribahasa',catColor:'#e8f8f0',catTxt:'#1a6b40',
+ q:'"Pagar makan tanaman" berarti...',
+ choices:['Orang kepercayaan yang berkhianat','Pagar yang rusak','Tanaman yang dimakan','Menjaga dengan baik'],ans:'Orang kepercayaan yang berkhianat',
+ explain:'"Pagar makan tanaman" = orang yang seharusnya melindungi justru mengkhianati atau merugikan yang dilindungi.'},
+
+{kat:'peribahasa',cat:'🌿 Peribahasa',catColor:'#e8f8f0',catTxt:'#1a6b40',
+ q:'"Sepandai-pandai tupai melompat, akhirnya jatuh juga" berarti...',
+ choices:['Sepandai-pandai orang, pasti pernah berbuat salah','Tupai selalu jatuh','Melompat itu berbahaya','Orang pintar tidak pernah salah'],ans:'Sepandai-pandai orang, pasti pernah berbuat salah',
+ explain:'Tidak ada orang yang sempurna; sepandai apapun seseorang, pasti pernah melakukan kesalahan.'},
+
+{kat:'peribahasa',cat:'🌿 Peribahasa',catColor:'#e8f8f0',catTxt:'#1a6b40',
+ q:'"Setali tiga uang" berarti...',
+ choices:['Sama saja, tidak ada bedanya','Berbeda jauh nilainya','Satu lebih baik dari yang lain','Tidak bisa dibandingkan'],ans:'Sama saja, tidak ada bedanya',
+ explain:'"Setali tiga uang" = sama saja, tidak ada perbedaan yang berarti antara dua hal yang dibandingkan.'},
+
+{kat:'peribahasa',cat:'🌿 Peribahasa',catColor:'#e8f8f0',catTxt:'#1a6b40',
+ q:'"Berguru kepalang ajar, bagai bunga kembang tak jadi" berarti...',
+ choices:['Belajar tanggung tidak mendatangkan manfaat','Belajar itu mudah','Guru yang baik itu langka','Bunga yang indah'],ans:'Belajar tanggung tidak mendatangkan manfaat',
+ explain:'Belajar yang tidak tuntas dan tidak serius tidak akan mendatangkan hasil yang memuaskan.'},
+
+{kat:'peribahasa',cat:'🌿 Peribahasa',catColor:'#e8f8f0',catTxt:'#1a6b40',
+ q:'"Tak kenal maka tak sayang" berarti...',
+ choices:['Harus mengenal sesuatu sebelum mencintainya','Tidak perlu berkenalan','Mengenal itu tidak penting','Cinta tumbuh tanpa pengenalan'],ans:'Harus mengenal sesuatu sebelum mencintainya',
+ explain:'Untuk mencintai atau menyukai sesuatu, kita harus mengenalnya terlebih dahulu.'},
+
+{kat:'peribahasa',cat:'🌿 Peribahasa',catColor:'#e8f8f0',catTxt:'#1a6b40',
+ q:'"Bagai bumi dan langit" berarti...',
+ choices:['Sangat jauh berbeda','Sangat dekat dan akrab','Tidak bisa bersama','Selalu bersama'],ans:'Sangat jauh berbeda',
+ explain:'"Bagai bumi dan langit" = perbedaan yang sangat jauh dan mencolok antara dua hal.'},
+
+{kat:'peribahasa',cat:'🌿 Peribahasa',catColor:'#e8f8f0',catTxt:'#1a6b40',
+ q:'"Ada asap ada api" berarti...',
+ choices:['Setiap akibat pasti ada sebabnya','Api selalu ada','Asap tanpa api','Kebakaran selalu ada'],ans:'Setiap akibat pasti ada sebabnya',
+ explain:'"Ada asap ada api" = setiap kejadian/akibat pasti ada penyebabnya. Tidak ada akibat tanpa sebab.'},
+
+{kat:'peribahasa',cat:'🌿 Peribahasa',catColor:'#e8f8f0',catTxt:'#1a6b40',
+ q:'"Bau-bau bahasa" berarti...',
+ choices:['Memiliki ciri khas atau asal-usul yang sama','Berbau tidak sedap','Berbahasa yang baik','Tidak bisa berbahasa'],ans:'Memiliki ciri khas atau asal-usul yang sama',
+ explain:'"Bau-bau bahasa" = kelihatan dari ciri khas atau perilakunya berasal dari daerah atau keluarga yang sama.'},
+
+{kat:'peribahasa',cat:'🌿 Peribahasa',catColor:'#e8f8f0',catTxt:'#1a6b40',
+ q:'"Kacang tidak melupakan kulitnya" berarti...',
+ choices:['Tidak melupakan asal-usul meskipun sukses','Kacang memiliki kulit','Selalu mengingat makanan','Tidak berubah'],ans:'Tidak melupakan asal-usul meskipun sukses',
+ explain:'"Kacang tidak melupakan kulitnya" = tidak lupa asal-usul, tidak sombong meskipun sudah sukses atau kaya.'},
+
+{kat:'peribahasa',cat:'🌿 Peribahasa',catColor:'#e8f8f0',catTxt:'#1a6b40',
+ q:'"Seperti abu di atas tanggul" berarti...',
+ choices:['Mudah digoyahkan atau tidak berpendirian','Sangat kuat dan teguh','Tidak bisa diubah','Selalu berpindah'],ans:'Mudah digoyahkan atau tidak berpendirian',
+ explain:'Abu di atas tanggul mudah tersapu angin. Artinya: orang yang mudah terpengaruh atau tidak berpendirian.'},
+
+{kat:'peribahasa',cat:'🌿 Peribahasa',catColor:'#e8f8f0',catTxt:'#1a6b40',
+ q:'"Mencegah lebih baik daripada mengobati" berarti...',
+ choices:['Lebih baik mencegah sebelum masalah terjadi','Pengobatan itu penting','Mencegah itu mudah','Tidak perlu berobat'],ans:'Lebih baik mencegah sebelum masalah terjadi',
+ explain:'Tindakan pencegahan sebelum masalah terjadi lebih baik dan lebih mudah dari pada mengatasi setelah terjadi.'},
+
+{kat:'peribahasa',cat:'🌿 Peribahasa',catColor:'#e8f8f0',catTxt:'#1a6b40',
+ q:'"Bagai pinang dibelah dua" berarti...',
+ choices:['Sangat mirip/serupa','Sangat berbeda','Saling melengkapi','Saling bersaing'],ans:'Sangat mirip/serupa',
+ explain:'"Bagai pinang dibelah dua" = dua orang atau hal yang sangat mirip, hampir tidak bisa dibedakan.'},
+
+{kat:'peribahasa',cat:'🌿 Peribahasa',catColor:'#e8f8f0',catTxt:'#1a6b40',
+ q:'"Tidak ada rotan, akar pun jadi" berarti...',
+ choices:['Dalam keadaan terpaksa, benda seadanya pun dapat dipakai','Akar lebih baik dari rotan','Selalu bisa menemukan yang terbaik','Tidak perlu rotan'],ans:'Dalam keadaan terpaksa, benda seadanya pun dapat dipakai',
+ explain:'Dalam keadaan terpaksa atau kekurangan, apa yang ada pun bisa digunakan sebagai pengganti.'},
+
+{kat:'peribahasa',cat:'🌿 Peribahasa',catColor:'#e8f8f0',catTxt:'#1a6b40',
+ q:'"Harimau mati meninggalkan belang, gajah mati meninggalkan gading, manusia mati meninggalkan nama" berarti...',
+ choices:['Manusia dikenang dari kebaikan dan jasanya','Binatang lebih mulia dari manusia','Nama adalah segalanya','Kematian itu indah'],ans:'Manusia dikenang dari kebaikan dan jasanya',
+ explain:'Manusia akan dikenang dari perbuatan baik dan jasanya semasa hidup, bukan hartanya.'},
+
+{kat:'peribahasa',cat:'🌿 Peribahasa',catColor:'#e8f8f0',catTxt:'#1a6b40',
+ q:'"Ringan sama dijinjing, berat sama dipikul" berarti...',
+ choices:['Suka dan duka ditanggung bersama','Beban dibagi rata','Tidak mau berbagi','Kerja sendiri lebih baik'],ans:'Suka dan duka ditanggung bersama',
+ explain:'"Ringan sama dijinjing, berat sama dipikul" = suka duka dan susah senang ditanggung bersama-sama.'},
+
+{kat:'peribahasa',cat:'🌿 Peribahasa',catColor:'#e8f8f0',catTxt:'#1a6b40',
+ q:'"Guru kencing berdiri, murid kencing berlari" berarti...',
+ choices:['Perilaku pemimpin ditiru oleh bawahannya secara berlebihan','Guru lebih baik dari murid','Murid tidak mau meniru guru','Pemimpin harus sempurna'],ans:'Perilaku pemimpin ditiru oleh bawahannya secara berlebihan',
+ explain:'Kelakuan/kebiasaan buruk atasan atau pemimpin akan ditiru dan diperburuk oleh bawahannya.'},
+
+{kat:'peribahasa',cat:'🌿 Peribahasa',catColor:'#e8f8f0',catTxt:'#1a6b40',
+ q:'"Ibarat padi, semakin berisi semakin merunduk" berarti...',
+ choices:['Semakin berilmu, semakin rendah hati','Semakin tua semakin kuat','Ilmu itu berat','Orang tua lebih bijak'],ans:'Semakin berilmu, semakin rendah hati',
+ explain:'"Padi makin berisi makin merunduk" = orang yang semakin banyak ilmu dan pengalaman justru semakin rendah hati.'},
+
+{kat:'peribahasa',cat:'🌿 Peribahasa',catColor:'#e8f8f0',catTxt:'#1a6b40',
+ q:'"Menepuk air di dulang, terpercik muka sendiri" berarti...',
+ choices:['Kejahatan yang dilakukan akan merugikan diri sendiri','Air selalu memercik','Menepuk air itu mudah','Dulang yang kotor'],ans:'Kejahatan yang dilakukan akan merugikan diri sendiri',
+ explain:'Perbuatan jahat kepada sesama akan berbalik merugikan diri kita sendiri.'},
+// ══ TAMBAHAN untuk mencapai 300 soal ══
+// Kosakata tambahan (4 soal)
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "sinkron" berarti...',
+ choices:['Terjadi pada waktu yang bersamaan','Terjadi pada waktu berbeda','Tidak berkaitan','Berlawanan arah'],ans:'Terjadi pada waktu yang bersamaan',
+ explain:'"Sinkron" = terjadi pada waktu yang sama atau selaras. Lawan kata: asinkron (tidak bersamaan).'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "evaluasi" berarti...',
+ choices:['Penilaian/pengkajian','Pelaksanaan','Perencanaan','Pembiayaan'],ans:'Penilaian/pengkajian',
+ explain:'"Evaluasi" = penilaian atau pengkajian terhadap suatu kegiatan untuk melihat hasilnya.'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "eskalasi" berarti...',
+ choices:['Peningkatan/perluasan','Penurunan drastis','Penghentian','Penghapusan'],ans:'Peningkatan/perluasan',
+ explain:'"Eskalasi" = peningkatan atau perluasan suatu hal secara bertahap, biasanya konflik atau ketegangan.'},
+
+{kat:'kosakata',cat:'🔤 Kosakata',catColor:'#e8f0fc',catTxt:'#2563a8',
+ q:'Kata "implikasi" berarti...',
+ choices:['Akibat yang terkandung/tersimpul','Pernyataan langsung','Tujuan utama','Syarat pertama'],ans:'Akibat yang terkandung/tersimpul',
+ explain:'"Implikasi" = keterlibatan atau keikutsertaan; akibat yang tersimpul dari suatu hal.'},
+
+// Sinonim tambahan (3 soal)
+{kat:'sinonim',cat:'🔁 Sinonim & Antonim',catColor:'#e8f8ee',catTxt:'#1e7e4a',
+ q:'Sinonim dari kata "indah" adalah...',
+ choices:['Permai','Jelek','Buruk','Kusam'],ans:'Permai',
+ explain:'Sinonim indah: permai, cantik, elok, molek. Antonim: jelek, buruk, kusam.'},
+
+{kat:'sinonim',cat:'🔁 Sinonim & Antonim',catColor:'#e8f8ee',catTxt:'#1e7e4a',
+ q:'Antonim dari kata "transparan" adalah...',
+ choices:['Buram/tidak jelas','Jernih','Bening','Tembus pandang'],ans:'Buram/tidak jelas',
+ explain:'Antonim transparan: buram, tidak jelas, tidak tembus pandang. Transparan = jernih, bening.'},
+
+{kat:'sinonim',cat:'🔁 Sinonim & Antonim',catColor:'#e8f8ee',catTxt:'#1e7e4a',
+ q:'Sinonim dari kata "aman" adalah...',
+ choices:['Tenteram','Bahaya','Berbahaya','Mengancam'],ans:'Tenteram',
+ explain:'Sinonim aman: tenteram, damai, selamat, terlindungi. Antonim: berbahaya, mengancam.'},
+
+// Kalimat tambahan (5 soal)
+{kat:'kalimat',cat:'📝 Kalimat & Paragraf',catColor:'#f0ebff',catTxt:'#7c3aed',
+ q:'Teks laporan hasil observasi berisi...',
+ choices:['Deskripsi umum dan deskripsi bagian','Langkah-langkah kegiatan','Cerita fiktif','Ajakan bertindak'],ans:'Deskripsi umum dan deskripsi bagian',
+ explain:'Teks laporan hasil observasi: pernyataan umum (klasifikasi) → deskripsi bagian → simpulan.'},
+
+{kat:'kalimat',cat:'📝 Kalimat & Paragraf',catColor:'#f0ebff',catTxt:'#7c3aed',
+ q:'Kalimat "Bukan dia yang datang, melainkan saudaranya." menggunakan konjungsi...',
+ choices:['Melainkan (pertentangan)','Karena (sebab)','Supaya (tujuan)','Kemudian (urutan)'],ans:'Melainkan (pertentangan)',
+ explain:'"Bukan... melainkan..." = konjungsi pertentangan korelatif yang menegasikan sesuatu dan menggantinya.'},
+
+{kat:'kalimat',cat:'📝 Kalimat & Paragraf',catColor:'#f0ebff',catTxt:'#7c3aed',
+ q:'Kalimat yang menyatakan definisi biasanya menggunakan kata...',
+ choices:['Adalah/merupakan','Karena/sebab','Supaya/agar','Meskipun/walaupun'],ans:'Adalah/merupakan',
+ explain:'Kalimat definisi menggunakan "adalah" atau "merupakan" untuk menjelaskan arti suatu istilah.'},
+
+{kat:'kalimat',cat:'📝 Kalimat & Paragraf',catColor:'#f0ebff',catTxt:'#7c3aed',
+ q:'Kata "namun" dalam kalimat berfungsi sebagai...',
+ choices:['Konjungsi pertentangan','Konjungsi sebab','Konjungsi tujuan','Konjungsi waktu'],ans:'Konjungsi pertentangan',
+ explain:'"Namun" = konjungsi pertentangan antar kalimat (setara dengan "tetapi" tapi lebih formal).'},
+
+{kat:'kalimat',cat:'📝 Kalimat & Paragraf',catColor:'#f0ebff',catTxt:'#7c3aed',
+ q:'Paragraf yang kalimat utamanya ada di awal dan akhir disebut...',
+ choices:['Paragraf campuran','Paragraf deduktif','Paragraf induktif','Paragraf deskriptif'],ans:'Paragraf campuran',
+ explain:'Paragraf campuran = kalimat utama di awal, dikembangkan kalimat penjelas, lalu dipertegas di akhir.'},
+
+// Sastra tambahan (5 soal)
+{kat:'sastra',cat:'🎭 Sastra & Puisi',catColor:'#fff3d4',catTxt:'#c8952a',
+ q:'Konflik eksternal dalam cerita adalah konflik...',
+ choices:['Antara tokoh dengan tokoh lain atau lingkungan','Di dalam batin tokoh','Dalam pikiran tokoh','Dalam perasaan tokoh'],ans:'Antara tokoh dengan tokoh lain atau lingkungan',
+ explain:'Konflik eksternal = konflik antara tokoh dengan tokoh lain, masyarakat, atau alam.'},
+
+{kat:'sastra',cat:'🎭 Sastra & Puisi',catColor:'#fff3d4',catTxt:'#c8952a',
+ q:'Peribahasa "Biar lambat asal selamat" berarti...',
+ choices:['Lebih baik hati-hati meskipun lambat','Cepat adalah yang terbaik','Keselamatan tidak penting','Lambat itu merugikan'],ans:'Lebih baik hati-hati meskipun lambat',
+ explain:'"Biar lambat asal selamat" = lebih baik berhati-hati meskipun hasilnya lambat daripada tergesa-gesa tapi celaka.'},
+
+{kat:'sastra',cat:'🎭 Sastra & Puisi',catColor:'#fff3d4',catTxt:'#c8952a',
+ q:'Unsur intrinsik cerpen meliputi...',
+ choices:['Tema, tokoh, alur, latar, sudut pandang, amanat','Pengarang, tahun terbit, penerbit','Judul, halaman, bab','Kata pengantar dan daftar isi'],ans:'Tema, tokoh, alur, latar, sudut pandang, amanat',
+ explain:'Unsur intrinsik = unsur dari dalam karya: tema, tokoh/penokohan, alur, latar, sudut pandang, gaya bahasa, amanat.'},
+
+{kat:'sastra',cat:'🎭 Sastra & Puisi',catColor:'#fff3d4',catTxt:'#c8952a',
+ q:'Majas sinekdoke pars pro toto adalah...',
+ choices:['Menyebut sebagian untuk keseluruhan','Menyebut keseluruhan untuk sebagian','Membandingkan dua hal','Menyindir secara halus'],ans:'Menyebut sebagian untuk keseluruhan',
+ explain:'Pars pro toto = menyebut sebagian untuk mewakili seluruhnya. Contoh: "Setiap kepala mendapat satu porsi." (kepala = orang)'},
+
+{kat:'sastra',cat:'🎭 Sastra & Puisi',catColor:'#fff3d4',catTxt:'#c8952a',
+ q:'Karya sastra yang dipentaskan dan mengisahkan kehidupan melalui dialog disebut...',
+ choices:['Drama','Cerpen','Novel','Puisi'],ans:'Drama',
+ explain:'Drama = karya sastra yang ditulis untuk dipentaskan; menggunakan dialog sebagai media utama bercerita.'}
+];
+
+var currentKat='semua',qs=[],qi=0,benar=0,salah=0,streak=0,answered=false;
+var currentChoices=[],currentAnswer='';
+
+function shuffle(a){
+  var arr=a.slice();
+  for(var i=arr.length-1;i>0;i--){
+    var j=Math.floor(Math.random()*(i+1));
+    var tmp=arr[i];arr[i]=arr[j];arr[j]=tmp;
+  }
+  return arr;
+}
+function rand(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+
+function setKat(k,el){
+  currentKat=k;
+  document.querySelectorAll('.cat').forEach(function(b){b.classList.remove('active');});
+  el.classList.add('active');
+  startQuiz();
+}
+
+function startQuiz(){
+  var pool=currentKat==='semua'?SOAL:SOAL.filter(function(s){return s.kat===currentKat;});
+  if(!pool.length)pool=SOAL;
+  qs=shuffle(pool).slice(0,Math.min(10,pool.length));
+  qi=0;benar=0;salah=0;streak=0;
+  updateSc();renderQ();
+}
+
+function renderQ(){
+  var area=document.getElementById('quiz-area');
+  if(qi>=qs.length){renderResults();return;}
+  answered=false;
+  var q=qs[qi];
+  document.getElementById('sc-no').textContent=(qi+1)+'/'+qs.length;
+  document.getElementById('progBar').style.width=((qi/qs.length)*100+10)+'%';
+
+  var letters=['A','B','C','D'],cls=['oa','ob','oc','od'];
+  currentChoices=shuffle(q.choices.slice());
+  currentAnswer=q.ans;
+
+  var optsHtml='<div class="options">';
+  currentChoices.forEach(function(c,i){
+    optsHtml+='<button class="opt '+cls[i]+'" onclick="checkOpt('+i+')">'
+      +'<span class="opt-letter">'+letters[i]+'</span><span>'+c+'</span></button>';
+  });
+  optsHtml+='</div>';
+
+  var kutipanHtml=q.kutipan?'<div class="q-kutipan">'+q.kutipan+'</div>':'';
+
+  area.innerHTML=
+    '<div class="q-card">'
+      +'<div class="q-header">'
+        +'<span class="q-cat-pill" style="background:'+q.catColor+';color:'+q.catTxt+'">'+q.cat+'</span>'
+        +'<span class="q-no">'+(qi+1)+'/'+qs.length+'</span>'
+      +'</div>'
+      +'<div class="q-text">'+q.q+'</div>'
+      +kutipanHtml
+    +'</div>'
+    +'<div id="fb" class="feedback"></div>'
+    +optsHtml
+    +'<div id="explain-box" class="explain-box"></div>'
+    +'<div class="nav-row">'
+      +'<button class="btn" onclick="showExplain()">💡 Penjelasan</button>'
+      +'<button class="btn" onclick="startQuiz()">🔄 Reset</button>'
+    +'</div>';
+}
+
+function showExplain(){
+  var box=document.getElementById('explain-box');
+  if(!box)return;
+  box.innerHTML='💡 '+qs[qi].explain;
+  box.classList.add('show');
+}
+
+function checkOpt(idx){
+  if(answered)return;
+  answered=true;
+  var chosen=currentChoices[idx];
+  var btns=document.querySelectorAll('.opt');
+  btns.forEach(function(o){o.classList.add('locked');});
+  if(chosen===currentAnswer){
+    btns[idx].classList.add('correct');
+    handleBenar();
+  } else {
+    btns[idx].classList.add('wrong');
+    currentChoices.forEach(function(c,i){
+      if(c===currentAnswer)btns[i].classList.add('correct');
+    });
+    handleSalah('❌ Salah! Jawaban: '+currentAnswer);
+  }
+  var box=document.getElementById('explain-box');
+  if(box){box.innerHTML='💡 '+qs[qi].explain;box.classList.add('show');}
+  setTimeout(function(){qi++;renderQ();},2200);
+}
+
+function handleBenar(){
+  benar++;streak++;updateSc();
+  var r=['Hebat! 🎉','Tepat! ✨','Pintar! 📚','Bravo! 🌟','Mantap! 👏'];
+  var msg='✅ Benar! '+(streak>=5?'Kamu luar biasa! 🏆':streak>=3?'🔥 '+streak+' streak!':r[rand(0,r.length-1)]);
+  showFB(msg,true);
+  if(streak>=3&&streak%3===0)showToast('🔥 '+streak+' jawaban benar berturut-turut!');
+}
+function handleSalah(msg){salah++;streak=0;updateSc();showFB(msg,false);}
+function showFB(msg,ok){var fb=document.getElementById('fb');if(!fb)return;fb.textContent=msg;fb.className='feedback show '+(ok?'ok':'err');}
+function updateSc(){
+  document.getElementById('sc-benar').textContent=benar;
+  document.getElementById('sc-salah').textContent=salah;
+  document.getElementById('sc-streak').textContent=streak+'🔥';
+}
+
+function renderResults(){
+  var total=qs.length,pct=Math.round(benar/total*100);
+  var stars=pct>=90?'⭐⭐⭐':pct>=60?'⭐⭐':'⭐';
+  var g,d,e;
+  if(pct>=90){g='Ahli Bahasa! 🏆';d='Luar biasa! Kamu kuasai Bahasa Indonesia dengan sangat baik.';e='🥳';}
+  else if(pct>=70){g='Pandai! 🌟';d='Bagus sekali! Terus tingkatkan kemampuanmu.';e='😄';}
+  else if(pct>=50){g='Lumayan! 👍';d='Cukup baik, masih ada ruang untuk belajar lebih.';e='😊';}
+  else{g='Ayo Belajar! 📖';d='Jangan menyerah, baca lagi materi Bahasa Indonesia ya!';e='🤔';}
+  document.getElementById('quiz-area').innerHTML=
+    '<div class="results">'
+      +'<div class="result-icon">'+e+'</div>'
+      +'<div class="stars">'+stars+'</div>'
+      +'<div class="result-score">'+pct+'%</div>'
+      +'<div class="result-grade">'+g+'</div>'
+      +'<div class="result-desc">'+d+'</div>'
+      +'<div class="breakdown">'
+        +'<div class="bd"><div class="bd-v" style="color:#1e7e4a">'+benar+'</div><div style="font-size:.7rem;color:#7a7060">Benar</div></div>'
+        +'<div class="bd"><div class="bd-v" style="color:#c0392b">'+salah+'</div><div style="font-size:.7rem;color:#7a7060">Salah</div></div>'
+        +'<div class="bd"><div class="bd-v" style="color:#c8952a">'+total+'</div><div style="font-size:.7rem;color:#7a7060">Total</div></div>'
+      +'</div>'
+      +'<div class="nav-row" style="justify-content:center">'
+        +'<button class="btn primary" onclick="startQuiz()">🔄 Main Lagi</button>'
+      +'</div>'
+    +'</div>';
+}
+
+var toastTimer;
+function showToast(msg){
+  var old=document.getElementById('toast-div');if(old)old.remove();
+  var t=document.createElement('div');
+  t.id='toast-div';
+  t.style.cssText='position:absolute;top:12px;left:50%;transform:translateX(-50%);background:#1c1a14;color:#fff;font-weight:800;padding:10px 22px;border-radius:8px;font-size:.88rem;pointer-events:none;font-family:Plus Jakarta Sans,sans-serif;white-space:nowrap;box-shadow:0 4px 20px rgba(0,0,0,.25);z-index:99;';
+  t.textContent=msg;
+  var w=document.getElementById('main-wrap');
+  w.style.position='relative';w.appendChild(t);
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){if(t.parentNode)t.parentNode.removeChild(t);},2400);
+}
+
+startQuiz();
+</script>
+</body>
+</html>
